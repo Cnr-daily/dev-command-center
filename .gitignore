@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+
+# Local secrets and data
+.env
+.env.*
+!.env.example
+backend/trading/*.conf
+trading-brain/history/*.jsonl
+backend/trading/chat/
+data/notice_ledger.jsonl
+*.sqlite3
+*.log
+.local-data/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

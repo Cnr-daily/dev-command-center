@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f2">
+    <title>Cloudflare Workers · Dev Command Center</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/modules.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+  </head>
+  <body class="dashboard-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="index.html" aria-label="Dev Command Center overview"><span class="brand-mark" aria-hidden="true">DC</span><span class="brand-name">DEV COMMAND<br><b>CENTER</b></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-item" href="index.html"><span class="nav-symbol">01</span>Overview</a>
+          <a class="nav-item" href="repositories.html"><span class="nav-symbol">02</span>Repositories</a>
+          <a class="nav-item is-active" href="workers.html" aria-current="page"><span class="nav-symbol">03</span>Cloudflare Workers</a>
+          <a class="nav-item" href="squid.html"><span class="nav-symbol">04</span>Squid proxy</a>
+          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">↗</span>Trading terminal<span class="lab-tag">LAB</span></a>
+        </nav>
+        <div class="sidebar-bottom"><span class="sidebar-status" aria-hidden="true"></span><div><span class="sidebar-status-title">CLOUDFLARE</span><span class="sidebar-status-copy">Account not connected</span></div></div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar"><p class="breadcrumb">DEV COMMAND CENTER <span>/</span> CLOUDFLARE WORKERS</p><span class="preview-label"><i aria-hidden="true"></i> FRONTEND PREVIEW</span></header>
+        <main id="main" class="main-content">
+          <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">EDGE RUNTIME · READ-ONLY</p><h1 id="page-title">Cloudflare Workers</h1><p class="intro-copy">Usage and performance context for the Workers you operate.</p></div></section>
+          <section class="module-notice" aria-label="Cloudflare connection status"><span class="notice-mark" aria-hidden="true">i</span><div><strong id="cloudflare-state">Cloudflare is not connected</strong><p id="cloudflare-copy">No account has been authenticated and no analytics data has been loaded.</p></div><span class="module-state" id="cloudflare-mode">READ-ONLY ANALYTICS</span></section>
+
+          <section class="module-panel worker-overview" aria-labelledby="analytics-title">
+            <header class="panel-top"><div><p class="eyebrow">ACCOUNT ANALYTICS</p><h2 id="analytics-title">Usage snapshot</h2></div><span class="zero-label">NO ACCOUNT DATA</span></header>
+            <div class="metric-placeholders">
+              <article><span>Requests</span><strong>—</strong><small>Unavailable until connected</small></article>
+              <article><span>Errors</span><strong>—</strong><small>Unavailable until connected</small></article>
+              <article><span>CPU time</span><strong>—</strong><small>Unavailable until connected</small></article>
+              <article><span>Duration</span><strong>—</strong><small>Unavailable until connected</small></article>
+            </div>
+          </section>
+
+          <section class="module-layout worker-layout" aria-label="Worker inventory and access scope">
+            <article class="module-panel">
+              <header class="panel-top"><div><p class="eyebrow">DEPLOYMENTS</p><h2>Worker inventory</h2></div><span class="zero-label">NOT CONNECTED</span></header>
+              <div class="module-empty"><span class="empty-mark" aria-hidden="true">—</span><strong id="cloudflare-empty-title">Connect an account to load Workers</strong><p id="cloudflare-empty-copy">No data has been loaded in this preview. Worker names appear after read-only account access is configured.</p><a id="cloudflare-login" class="preview-action" href="/oauth/cloudflare/start">Sign in with Cloudflare</a><small id="cloudflare-action-note" class="action-note">Credentials remain private. No deploy, edit, or delete actions are planned.</small><ul id="worker-list" class="worker-list" aria-label="Workers"></ul></div>
+            </article>
+            <article class="module-panel scope-panel">
+              <header class="panel-top"><div><p class="eyebrow">ACCESS SCOPE</p><h2>What this view reads</h2></div></header>
+              <ul class="scope-list"><li>Worker request volume</li><li>Error and success rates</li><li>Execution duration and CPU use</li></ul>
+              <p class="muted-footnote">Credentials remain private. No deploy, edit, or delete actions are planned for this view.</p>
+            </article>
+          </section>
+          <footer class="page-footer"><span>CLOUDFLARE · ANALYTICS ONLY</span><span>ACCOUNT NOT CONNECTED IN THIS PREVIEW</span></footer>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="assets/js/hooks/workers.mjs"></script>
+  </body>
+</html>

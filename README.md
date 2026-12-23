@@ -1,0 +1,129 @@
+# Dev Command Center
+
+## Request summary
+
+The requested deliverable is a local Flask server that hosts the existing frontend at a browser-accessible localhost URL. Its backend must remain separate from the frontend and be organized into focused modules. An indexed API engine should route each packet to the right module using a direct integer-index lookup, then validate the packet's declared source and destination before dispatch. The frontend should have a polished, distinctive visual system and provide useful, honest views for repository work, Cloudflare Workers, local Squid management, and a future trading terminal. Frontend features must be reviewed before their backend counterparts, and every project file must stay at or below 300 lines.
+
+## Current project location
+
+`/home/stark/Desktop/dev-command-center` is the existing project on the GUI Desktop. The alternate path `/home/stark/desktop/dev-command-centre` was not present, so work stays in the existing project to avoid splitting files between two roots.
+
+## Run locally
+
+Create an isolated environment and install the backend dependency:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python server.py
+```
+
+Open the URL printed by `server.py`. The server starts on `127.0.0.1:5000` and automatically moves to the next free loopback port if that port is already in use.
+
+The Squid filter helper is not installed by default. To enable confirmed filter writes, install the root-owned helper once with:
+
+```sh
+sudo ./scripts/install-squid-helper.sh
+```
+
+Then reload the Squid page. Service start/stop/pause/resume still require the local polkit authorization prompt and an exact confirmation phrase.
+
+Live access-log entries also require the API process to be able to read `/var/log/squid/access.log`. If it is unreadable, the Squid page shows an unavailable state rather than fabricated entries.
+
+For Cloudflare Workers, create an OAuth client in Cloudflare with the authorization-code flow and the scope `workers-platform.read`. Use this local redirect URI:
+
+```text
+http://127.0.0.1:8765/oauth/cloudflare/callback
+```
+
+Then set these environment variables before starting the server:
+
+```sh
+export CLOUDFLARE_OAUTH_CLIENT_ID='your-client-id'
+export CLOUDFLARE_OAUTH_CLIENT_SECRET='your-client-secret'
+export CLOUDFLARE_ACCOUNT_ID='your-account-id'
+```
+
+Never commit those values. Start the server, open Workers, and choose **Sign in with Cloudflare**. The authorization code is exchanged server-side, and the access token is stored outside the repository with mode `0600` under `~/.config/dev-command-center/cloudflare-oauth.json`. The browser never receives the token. If the callback port is already in use, stop the other process before starting Command Center; the OAuth callback must stay on loopback.
+
+For GitHub, public repository metadata needs no credentials. Set `GITHUB_TOKEN` server-side only if you also need private repositories; the token is never sent to the browser.
+
+For the trading quant lab, copy `trading.conf.example` to `trading.conf`, fill in one broker's key ID and secret, and set `paper = true` while testing. `trading.conf` is ignored by git and is read only server-side. The lab never sends credentials to the browser and does not place orders. To expose the read-only MCP tools:
+
+```sh
+.venv/bin/python -m backend.command_center.modules.trading_terminal.mcp
+```
+
+The MCP server uses newline-delimited JSON-RPC over stdio and exposes `trading.quant`, `trading.sites`, `trading.config`, and `trading.dtw`. It is registered with Hermes as `dev-command-center-trading` (stdio, four read-only tools), and those tools are callable directly. The example config also lists every API service the bot can use in `[services]`; the server reads only the active `[broker]`, and the remaining entries need a read-only adapter before use.
+
+## Indexed API packet
+
+The browser posts to `POST /api/dispatch` with this envelope:
+
+```json
+{"index": 2001, "source": "frontend", "destination": "repositories", "payload": {}}
+```
+
+The API engine uses the integer `index` as a direct dictionary key, then a separate route guard checks the registered source and destination before a handler runs. The source and destination are routing assertions, not user authentication. Unknown indexes and mismatched routes are rejected. The engine does not accept arbitrary URLs, shell commands, or network destinations.
+
+| Index | Destination | Purpose |
+|---:|---|---|
+| 1001 | `overview` | Local API and integration readiness |
+| 2001 | `repositories` | Read-only repository summary hook |
+| 2002 | `github` | Read-only public GitHub repository metadata lookup |
+| 3001 | `cloudflare_workers` | Read-only OAuth/account/Worker inventory when authorized |
+| 4001 | `squid_proxy` | Local Squid service, config, endpoint, source networks, and access-log status |
+| 4002 | `squid_proxy` | Preview a normalized outbound destination-domain filter |
+| 4003 | `squid_proxy` | Apply the filter with exact operator consent and root-owned helper |
+| 4004 | `squid_proxy` | Start/stop/pause/resume Squid with exact operator consent |
+| 5001 | `trading_terminal` | Quant-console status, redacted config, MCP tool list, and service readiness |
+| 5002 | `trading_terminal` | Analyze paired prices with OLS/ADF/Hurst/z-score/Kalman and a paper signal |
+| 5003 | `trading_terminal` | Rank pairs in a supplied universe by cointegration evidence |
+| 5004 | `trading_terminal` | Run deterministic level/scale/lag/noise stress scenarios on one pair |
+| 5005 | `trading_terminal` | Enqueue a background Hermes research job (solar-mini-4-5, ultra reasoning) |
+| 5006 | `trading_terminal` | Poll a background Hermes research job |
+| 5007 | `trading_terminal` | List Alpaca paper-account orderable US equities/ETFs (optional symbol filter) |
+| 5008 | `trading_terminal` | Submit one validated paper-only order to Alpaca |
+| 5009 | `trading_terminal` | Fetch Alpaca stock or crypto candlesticks (bars) for a symbol/timeframe |
+| 5010 | `trading_terminal` | Queue a Hermes paper order recommendation for the current desk pair and ticket |
+| 5011 | `trading_terminal` | Poll a Hermes paper order recommendation job |
+
+### Terminal API/hook index
+
+| Operation | Index | Frontend hook(s) | Purpose |
+|---|---:|---|---|
+| `status` | 5001 | `trading-console` | Quant-lab status, redacted config, broker choices, MCP tool list, and readiness |
+| `analyze` | 5002 | `desk-console` | Analyze paired prices with OLS/ADF/Hurst/z-score/Kalman and a paper decision when requested |
+| `discover` | 5003 | `research-console` | Rank pairs in a supplied universe by cointegration evidence |
+| `stress` | 5004 | `desk-console`, `research-console` | Run deterministic level/scale/lag/noise stress scenarios on one pair |
+| `chat_start` | 5005 | `hermes-chat` | Enqueue a background Hermes research job |
+| `chat_status` | 5006 | `hermes-chat` | Poll a background Hermes research job |
+| `alpaca_assets` | 5007 | `desk-console` | List Alpaca paper-account orderable US equities/ETFs |
+| `place_order` | 5008 | `desk-console` | Submit one validated paper-only order to Alpaca |
+| `alpaca_candles` | 5009 | `desk-console` | Fetch Alpaca stock or crypto candlesticks (bars) for a symbol/timeframe |
+| `hermes_recommend` | 5010 | `order-recommendation` | Queue a Hermes paper order recommendation for the current desk pair and ticket |
+| `hermes_recommend_status` | 5011 | `order-recommendation` | Poll a Hermes paper order recommendation job |
+
+These are initial internal route IDs. Keep this map synchronized across sessions: whenever a route, frontend hook, or module changes, update the route registry, frontend hook, tests, and this README in the same change. Before closing a session, cross-check every frontend index against the registry and documentation. The overview, repository, Cloudflare, and unconfigured paths remain preview/disconnected states; Squid reads local status/log data, Cloudflare reads only with OAuth authorization, and the trading page is a three-zone quant research console with Alpaca stock-candle analysis, pair discovery/stress, and a background Hermes chat worker. Live execution stays disabled; paper orders submit only to Alpaca's paper account.
+
+The repo-local trading brain lives in `trading-brain/`; `scripts/install-trading-brain.sh` syncs its skills into the Hermes profile. Routes 5003-5006 add read-only discovery/stress research and the chat job queue; routes 5007-5011 add paper-only Alpaca asset listing (with a symbol filter), paper order submission, stock/crypto candle fetching, and Hermes paper order recommendations (5010-5011). The recommendation is a proposal only: the frontend applies it to the paper ticket and the operator submits it through 5008; nothing is executed by the worker. The plugin allowlist and max_symbols in `backend/trading/plugins.conf` govern external plugins only; the paper asset, order, candle, and recommendation routes use the broker credentials directly and list active, tradable equities/ETFs (options and crypto are excluded). The worker runs one Hermes CLI process per job, returns only the final reply, and does not expose a shell, prompts, transcripts, or secrets.
+
+The Notice bot (`backend/command_center/modules/trading_terminal/notice_bot.py`, with `notice_core.py`, `notice_platforms.py`, and `notice_service.py`) reads the Hermes decision journal, posts only paper trades above the configured win-rate/reward-risk thresholds to Discord or the console, and records human APPROVE/REJECT responses. It is disabled and dry-run by default, never places orders, and needs a Discord bot token, channel ID, and owner ID in `trading.conf` or `DISCORD_BOT_TOKEN` for live notices. Test with `python scripts/notice_bot.py --status` and `--once --dry-run`; enable with `enabled = true`, `dry_run = false`, and `platform = discord`. Instagram/Mastodon adapters can be added in `notice_platforms.py` behind the same `PlatformAdapter` interface.
+
+The Alpaca API engine reads `backend/trading/trading.conf` or `$TRADING_CONFIG`; run `python scripts/check_alpaca.py` to print the config path, redacted key ID prefix/length, secret length, and the paper-account HTTP result without exposing the secret. A 401 means Alpaca is rejecting the key pair, not that the engine cannot read the file. The asset list caches the full equity/ETF catalogue for 60 seconds server-side so the desk's symbol filter searches without re-fetching the 15 MB response; candles fall back from recent SIP data to the IEX feed when the account is not licensed for the latest SIP bars.
+
+## Automatic test-file cleanup
+
+At the end of a task, automatically remove one-off test files created only for that task after they have passed and served their purpose. Retain the durable regression/contract suite (`backend/tests/test_server_api.py`, `frontend/tests/test_frontend_contract.py`, `frontend/tests/test_frontend_routes.py`, and `frontend/tests/api-client.test.mjs`) because those tests protect ongoing routing, safety, and UI contracts; do not delete them automatically after a run.
+
+## Project map
+
+- `agents.md` — implementation gates, safety boundaries, session notes, and file-size limit.
+- `frontend/` — reviewable pages and frontend API hooks.
+- `backend/` — Flask host, indexed API engine, and per-feature modules.
+- `docs/` — architecture, security boundaries, and staged roadmap.
+- `Second Brain/` — brief session notes by general focus area.
+
+## Safety and development order
+
+Start integrations in a disconnected/read-only state. Cloudflare credentials stay server-side; Squid operations are restricted to the user's local system and need explicit confirmation before changes; the trading page remains a paper trading console with orderable-stock lists, paper-only orders, and stock candles, while live execution stays disabled. The Notice bot is disabled/dry-run by default, posts only above-threshold Hermes paper decisions to Discord/console, records human approvals, and never places orders; live Discord requires a bot token, channel, and owner ID configured server-side. Complete and review each frontend feature before implementing its backend behavior. Run the backend and frontend test instructions in their respective README files. Do not commit tokens, proxy credentials, or private repository data.

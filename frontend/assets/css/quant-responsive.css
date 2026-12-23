@@ -1,0 +1,286 @@
+/* Quant console: responsive shells and reduced motion. */
+
+.quant-page *,
+.quant-page *::before,
+.quant-page *::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 1180px) {
+  .app-window {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .rail {
+    position: relative;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rail-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    overflow: visible;
+  }
+
+  .rail-scroll > .nav-label,
+  .rail-scroll > .primary-nav,
+  .rail-scroll > .secondary-nav {
+    flex: 1 1 220px;
+  }
+
+  .algo-card,
+  .rd-card {
+    flex: 1 1 220px;
+    margin-top: 0;
+  }
+
+  .feed-health {
+    max-width: 340px;
+  }
+
+  .quant-shell {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .right-column {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .rail {
+    padding: 16px 12px 14px;
+  }
+
+  .rail-scroll {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .rail-scroll > .nav-label,
+  .rail-scroll > .primary-nav,
+  .rail-scroll > .secondary-nav,
+  .algo-card,
+  .rd-card {
+    flex: none;
+  }
+
+  .feed-health {
+    max-width: none;
+  }
+
+  .command-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .breadcrumb {
+    flex: 1 1 100%;
+  }
+
+  .search-pill {
+    min-width: 0;
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  .market-badges {
+    order: 3;
+  }
+
+  .account-picker {
+    order: 4;
+    flex: 1 1 100%;
+  }
+
+  .account-picker select {
+    max-width: none;
+    flex: 1;
+  }
+
+  .utility-icons {
+    order: 5;
+    margin-left: auto;
+  }
+
+  .desk-bar {
+    padding: 10px 12px;
+  }
+
+  .desk-symbol,
+  .desk-series {
+    width: 100%;
+  }
+
+  .desk-note {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .quant-shell {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .center-column,
+  .right-column {
+    gap: 12px;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .matrix-table {
+    font-size: 9px;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 7px 6px;
+  }
+
+  .tab-switcher {
+    border-radius: 10px;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .ticket-swap {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .order-leg {
+    padding: 8px;
+  }
+
+  .chat-log {
+    max-height: 260px;
+  }
+
+  .research-console {
+    margin: 10px;
+    padding: 12px;
+  }
+
+  .page-footer {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .column-spacer {
+    display: none;
+  }
+
+  .spread-panel,
+  .overlay-panel,
+  .matrix-panel,
+  .right-column > .tab-switcher,
+  .right-column > .tab-panel,
+  .right-column > .liquidity-panel {
+    grid-row: auto;
+  }
+
+  .center-column,
+  .right-column {
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .command-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .command-right {
+    justify-content: space-between;
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .command-bar {
+    gap: 8px;
+  }
+
+  .command-right {
+    display: flex;
+  }
+
+  .account-picker {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .utility-icons {
+    margin-left: 0;
+  }
+
+  .desk-market-row {
+    flex-wrap: wrap;
+  }
+
+  .desk-market select {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .desk-market-note {
+    text-align: left;
+  }
+
+  .desk-input-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desk-input-row > .desk-symbol {
+    grid-column: 1;
+  }
+
+  .desk-input-row > .desk-y {
+    grid-column: 2;
+  }
+
+  .desk-input-row > .desk-x {
+    grid-column: 1;
+  }
+
+  .desk-input-row > button {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    height: 44px;
+  }
+
+  .desk-note {
+    grid-column: 1 / -1;
+  }
+
+  .matrix-heading .heading-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quant-page *,
+  .quant-page *::before,
+  .quant-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

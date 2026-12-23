@@ -1,0 +1,34 @@
+[broker]
+name = alpaca
+key_id = REPLACE_WITH_KEY_ID
+secret_key = REPLACE_WITH_SECRET
+paper = true
+
+[notice]
+enabled = false
+platform = discord
+dry_run = true
+min_win_rate = 0.60
+min_reward_risk = 1.8
+discord_bot_token =
+discord_channel_id =
+discord_owner_ids =
+poll_seconds = 30
+lookback_hours = 24
+max_per_scan = 5
+journal_path = trading-brain/history/decisions.jsonl
+ledger_path = data/notice_ledger.jsonl
+
+[services]
+alpaca = Alpaca | US equities, ETFs, options, crypto | REST, WebSocket, SSE | Free paper environment
+interactive-brokers = Interactive Brokers | Global multi-asset | TWS API, FIX, WebSocket | Free paper account
+tradier = Tradier | US equities and options | REST, WebSocket, SSE | Sandbox environment
+oanda = OANDA | Forex and CFDs | REST, WebSocket | Practice account
+saxo-bank = Saxo Bank | Global multi-asset | REST, WebSocket, FIX | Demo account
+trade-station = Trade Station | US futures, equities, options | REST/WebSocket APIs | Simulation environment
+binance = Binance | Crypto spot, futures, options | REST, WebSocket | Testnet
+bybit = Bybit | Crypto spot and derivatives | REST, WebSocket | Demo environment
+okx = OKX | Crypto and derivatives | REST, WebSocket | Demo environment
+kraken = Kraken | Crypto | REST, WebSocket | Test/sandbox depending on product
+coinbase-advanced-trade = Coinbase Advanced Trade | US crypto | REST, WebSocket | Sandbox depending on product
+deribit = Deribit | Crypto options and perpetuals | REST, WebSocket | Testnet

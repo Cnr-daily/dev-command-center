@@ -1,0 +1,1 @@
+"""Trading terminal preview handler."""

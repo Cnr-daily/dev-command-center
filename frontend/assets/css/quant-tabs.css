@@ -1,0 +1,107 @@
+/* Quant console: header tags, matrix audit button, and right-panel tabs. */
+
+.heading-actions,
+.chat-head,
+.calendar-head,
+.research-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-label,
+.sim-tag,
+.derived-tag,
+.offline-chip,
+.reasoning-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 8px/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.sim-tag {
+  border-color: rgba(255, 110, 64, 0.3);
+  color: var(--coral-bright);
+}
+
+.derived-tag {
+  border-color: rgba(99, 102, 241, 0.34);
+  color: var(--violet-soft);
+}
+
+.offline-chip {
+  border-color: rgba(255, 82, 82, 0.32);
+  color: var(--coral-bright);
+}
+
+.reasoning-tag {
+  border-color: rgba(99, 102, 241, 0.4);
+  color: var(--violet-soft);
+}
+
+.audit-button {
+  padding: 7px 10px;
+  border: 1px solid rgba(99, 102, 241, 0.44);
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #dfe0ff;
+  font: 600 9px/1.2 var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.audit-button:hover {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.audit-button:disabled,
+.order-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.tab-switcher {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  height: var(--tab-h, 36px);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--rail);
+}
+
+.tab {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  font: 600 9px/1.2 var(--font-mono);
+  text-align: center;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  border-color: rgba(16, 185, 129, 0.34);
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--text);
+}
+
+.tab-panel {
+  padding: 0 0 14px;
+}

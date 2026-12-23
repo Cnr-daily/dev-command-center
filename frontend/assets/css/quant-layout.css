@@ -1,0 +1,241 @@
+/* Quant console: workspace command bar, desk, panel grid, and headings. */
+
+.workspace {
+  min-width: 0;
+  background:
+    radial-gradient(circle at 100% 0, rgba(16, 185, 129, 0.045), transparent 34%),
+    var(--canvas);
+}
+
+.command-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 65%) minmax(340px, 35%);
+  gap: 18px;
+  align-items: center;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(14, 16, 18, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.command-left,
+.command-right {
+  min-width: 0;
+}
+
+.command-left {
+  display: grid;
+  gap: 7px;
+}
+
+.command-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font: 9px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.breadcrumb span {
+  margin: 0 5px;
+  color: var(--faint);
+}
+
+.search-pill {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #111418;
+  color: var(--faint);
+}
+
+.search-pill:focus-within {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.08);
+}
+
+.search-pill input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.search-pill input::placeholder {
+  color: var(--faint);
+}
+
+.search-pill kbd {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 10px var(--font-mono);
+}
+
+.market-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-start;
+}
+
+.market-badge {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 8px/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+
+.market-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+
+.market-badge.is-closed i {
+  background: var(--coral);
+  box-shadow: 0 0 8px rgba(255, 82, 82, 0.45);
+}
+
+.account-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #111418;
+  color: var(--muted);
+  font: 8px/1.2 var(--font-mono);
+}
+
+.account-picker span {
+  color: var(--faint);
+}
+
+.account-picker select {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 10px/1.2 var(--font-mono);
+}
+
+.account-picker > span:last-child {
+  flex: 0 0 auto;
+  color: var(--faint);
+}
+
+.utility-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.utility-icons button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111418;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.utility-icons button:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--text);
+}
+
+
+
+.quant-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 65%) minmax(340px, 35%);
+  gap: 18px;
+  align-items: start;
+  padding: 18px;
+}
+
+
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 40%),
+    var(--card);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+}
+
+/* Keep the quant workspace attached to the rail and the account control at the content edge. */
+.quant-page .workspace {
+  margin-left: 0;
+}
+
+.quant-page .rail {
+  width: 100%;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px 10px;
+}
+
+.panel-heading h2 {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--faint);
+  font: 600 8px/1.4 var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}

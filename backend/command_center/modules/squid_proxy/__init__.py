@@ -1,0 +1,1 @@
+"""Local Squid status handler."""

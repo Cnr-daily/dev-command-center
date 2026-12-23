@@ -1,0 +1,124 @@
+/* Alpaca stock pair controls, candlesticks, and paper-mode labels. */
+
+.desk-stock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 14px 0;
+}
+
+.desk-stock {
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  color: var(--faint);
+  font: 8px/1.2 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.desk-stock select {
+  width: 100%;
+  max-width: 240px;
+  padding: 8px 28px 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #111418;
+  color: var(--text);
+  font: 11px/1.3 var(--font-mono);
+}
+
+.desk-filter input {
+  width: 100%;
+  max-width: 180px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #111418;
+  color: var(--text);
+  font: 11px/1.3 var(--font-mono);
+}
+
+.desk-filter input::placeholder {
+  color: var(--faint);
+}
+
+.desk-vs {
+  padding-bottom: 9px;
+  color: var(--faint);
+  font: 9px/1 var(--font-mono);
+}
+
+#load-candles {
+  padding: 9px 11px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--emerald-bright);
+  font: 9px/1.2 var(--font-mono);
+  cursor: pointer;
+}
+
+#load-candles:hover {
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.desk-stock-status {
+  flex: 1 1 100%;
+  min-height: 1.4em;
+  color: var(--faint);
+  font: 9px/1.4 var(--font-mono);
+}
+
+.desk-stock-status.is-ok {
+  color: var(--emerald-bright);
+}
+
+.desk-stock-status.is-error {
+  color: var(--coral-bright);
+}
+
+.paper-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--emerald-bright);
+  font: 8px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.candle-panel {
+  min-width: 0;
+}
+
+.candle-wrap {
+  min-height: 240px;
+}
+
+#candles-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+@media (max-width: 720px) {
+  .desk-stock-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .desk-stock,
+  .desk-stock select,
+  .desk-filter input {
+    max-width: none;
+    width: 100%;
+  }
+
+  #load-candles {
+    width: 100%;
+  }
+}
