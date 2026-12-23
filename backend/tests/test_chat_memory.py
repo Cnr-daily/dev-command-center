@@ -73,10 +73,16 @@ class ChatMemoryTests(unittest.TestCase):
                 while time.time() < deadline and path.read_text(encoding="utf-8") != "":
                     time.sleep(0.02)
                 self.assertEqual(path.read_text(encoding="utf-8"), "")
-                logs = [
-                    json.loads(line)
-                    for line in (Path(tmp) / "compactions.log").read_text(encoding="utf-8").splitlines()
-                ]
+                logs = []
+                deadline = time.time() + 5
+                while time.time() < deadline:
+                    logs = [
+                        json.loads(line)
+                        for line in (Path(tmp) / "compactions.log").read_text(encoding="utf-8").splitlines()
+                    ]
+                    if len(logs) == 4:
+                        break
+                    time.sleep(0.02)
                 self.assertEqual(len(logs), 4)
             finally:
                 compactor.stop()

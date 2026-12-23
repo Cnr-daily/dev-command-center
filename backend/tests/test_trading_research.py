@@ -134,6 +134,12 @@ class ResearchRouteTests(unittest.TestCase):
         self.assertIn(hermes_bridge.SKILLS_ARG, command)
         self.assertEqual(result["reply"], "Research note")
 
+    def test_run_research_missing_binary_is_reported(self):
+        with patch.object(hermes_bridge.subprocess, "run", side_effect=FileNotFoundError()):
+            with self.assertRaises(hermes_bridge.HermesError) as caught:
+                hermes_bridge.run_research("hello")
+        self.assertIn("Hermes is not available", str(caught.exception))
+
     def test_run_research_surfaces_nonzero_exit(self):
         completed = subprocess.CompletedProcess(
             args=[],

@@ -16,6 +16,11 @@ Format based on Keep a Changelog, and this project uses Semantic Versioning.
 - Dependabot configuration for pip and GitHub Actions.
 - MIT license, changelog, contributing guide, and issue/pull request templates.
 
+### Fixed
+
+- Backend CI no longer fails on a missing project `.venv` or a local `hermes` CLI: the entrypoint test falls back to the active interpreter, and the Hermes bridge resolves the tool at exec time so the existing "Hermes is not available" error still applies.
+- The background compactor test now waits for all four log entries instead of asserting immediately after the transcript clears, removing a race that could fail CI on slower runners.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

@@ -67,10 +67,6 @@ def _clean_env():
     return env
 
 
-def _hermes_bin():
-    return os.environ.get("HERMES_BIN") or shutil.which("hermes") or ""
-
-
 def _clean(text):
     text = (text or "").strip()
     text = re.sub(r"(?im)^session_id:.*$", "", text)
@@ -95,9 +91,7 @@ def run_research(message):
         raise ValueError("Message is required.")
     if len(text) > MAX_MESSAGE:
         raise ValueError(f"Message is limited to {MAX_MESSAGE} characters.")
-    binary = _hermes_bin()
-    if not binary:
-        raise HermesError("Hermes is not available.")
+    binary = os.environ.get("HERMES_BIN") or shutil.which("hermes") or "hermes"
     command = [
         binary,
         "chat",
@@ -124,7 +118,7 @@ def run_research(message):
         )
     except subprocess.TimeoutExpired as error:
         raise HermesError("Hermes research timed out.") from error
-    except FileNotFoundError as error:
+    except (FileNotFoundError, PermissionError) as error:
         raise HermesError("Hermes is not available.") from error
     if completed.returncode != 0:
         detail = _clean(completed.stderr or completed.stdout)

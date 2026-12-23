@@ -1,4 +1,5 @@
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -55,8 +56,10 @@ class FlaskHostTests(unittest.TestCase):
                     response.close()
 
     def test_server_entrypoint_lives_at_repository_root(self):
+        venv_python = PROJECT_ROOT / ".venv/bin/python"
+        interpreter = venv_python if venv_python.exists() else Path(sys.executable)
         result = subprocess.run(
-            [str(PROJECT_ROOT / ".venv/bin/python"), "-c", "import server; assert server.app"],
+            [str(interpreter), "-c", "import server; assert server.app"],
             cwd=PROJECT_ROOT,
             capture_output=True,
             text=True,
