@@ -112,6 +112,19 @@ The Notice bot (`backend/command_center/modules/trading_terminal/notice_bot.py`,
 
 The Alpaca API engine reads `backend/trading/trading.conf` or `$TRADING_CONFIG`; run `python scripts/check_alpaca.py` to print the config path, redacted key ID prefix/length, secret length, and the paper-account HTTP result without exposing the secret. A 401 means Alpaca is rejecting the key pair, not that the engine cannot read the file. The asset list caches the full equity/ETF catalogue for 60 seconds server-side so the desk's symbol filter searches without re-fetching the 15 MB response; candles fall back from recent SIP data to the IEX feed when the account is not licensed for the latest SIP bars.
 
+## Development
+
+From the project root:
+
+```sh
+make setup   # create .venv and install backend/requirements.txt
+make test    # backend suite, frontend suite, and API-client tests
+make check   # first-party 300-line limit and tracked-credential scan
+make run     # start the Flask host on a free loopback port
+```
+
+The canonical test runner is standard-library `unittest`; `pyproject.toml` holds project metadata and Ruff tool configuration only, and runtime dependencies live in `backend/requirements.txt`.
+
 ## Automatic test-file cleanup
 
 At the end of a task, automatically remove one-off test files created only for that task after they have passed and served their purpose. Retain the durable regression/contract suite (`backend/tests/test_server_api.py`, `frontend/tests/test_frontend_contract.py`, `frontend/tests/test_frontend_routes.py`, and `frontend/tests/api-client.test.mjs`) because those tests protect ongoing routing, safety, and UI contracts; do not delete them automatically after a run.

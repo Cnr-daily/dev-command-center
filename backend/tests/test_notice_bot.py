@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -65,8 +66,15 @@ class NoticeBotTests(unittest.TestCase):
             tmp_path = Path(tmp)
             journal = tmp_path / "decisions.jsonl"
             ledger = tmp_path / "ledger.jsonl"
-            first = entry(ts="2026-12-20T12:00:00Z")
-            duplicate = entry(ts="2026-12-20T12:01:00Z")
+            now = datetime.now(timezone.utc).replace(microsecond=0)
+            first = entry(
+                ts=(now - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            )
+            duplicate = entry(
+                ts=(now - timedelta(hours=1, minutes=30)).strftime(
+                    "%Y-%m-%dT%H:%M:%SZ"
+                )
+            )
             journal.write_text(
                 "\n".join(
                     json.dumps(item)

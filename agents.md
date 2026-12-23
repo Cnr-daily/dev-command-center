@@ -27,6 +27,25 @@
 - Save a brief summary for each substantial work session in `Second Brain/<focus-area>/<YYYY-MM-DD>-<topic>.md`.
 - Record changed areas, decisions, and the next step. Keep notes concise; never save credentials, secrets, or full transcripts.
 
+## Continuous updates
+- Treat the repo as live: every substantive session ends with a reviewable update, not just a code change.
+- Before closing any session:
+  1. Run the full backend and frontend suites. A red test blocks the update; fix it, or quarantine it with a linked issue and a note explaining the workaround.
+  2. Audit every route index against the registry, the frontend hooks, and the README index/hook tables. Update the registry, hooks, tests, and README in one change.
+  3. Check the 300-line limit for first-party files and split before committing. Vendored files under `trading-brain/skills` are third-party assets and are exempt from the line limit, but should not be edited casually. `scripts/check_first_party_lines.py` enforces the first-party limit in CI.
+  4. Scan the change for credentials, machine-specific paths, databases, logs, and local data. Confirm `.gitignore` still covers them.
+  5. Add or update a session note in `Second Brain/<focus-area>/<YYYY-MM-DD>-<topic>.md`: changed areas, decisions, and the next step.
+  6. Update `CHANGELOG.md` for any user-visible change and bump `pyproject.toml` with SemVer (patch for fixes, minor for features, major for breaking changes). If the file does not exist, create it with an `Unreleased` section.
+  7. Update `docs/roadmap.md` and any affected README/docs section. Remove stale notes instead of accumulating contradictions.
+- Tooling: install dependencies from `backend/requirements.txt`; `pyproject.toml` holds project metadata and Ruff tool configuration only, and the canonical test runner is standard-library `unittest` (`make test`).
+- Cadence:
+  - Every session: code, tests, docs, session note, and route audit.
+  - Weekly or on demand: run the full suite, dependency audit, review CI/security alerts, prune stale notes, and verify preview/disconnected states are still honest.
+  - Monthly or quarterly: dependency upgrades, security review, roadmap reprioritization, and dead-route cleanup.
+- Automation: keep CI green on push and pull requests (backend tests, frontend tests, lint, first-party line-limit check, and route/README sync). Enable Dependabot for pip and github-actions, and secret scanning with push protection where your plan provides it; CI also runs a tracked-file credential scan. Pin action versions. Automation must not bypass the frontend-first gate or the confirmation rule below.
+- Change rules: one logical change per commit; imperative message; no credentials, generated/vendor code, or machine-specific files; preserve durable contract tests. If a route, hook, or public contract changes, update the registry, tests, README, and changelog together. Require explicit user confirmation before commit, push, pull, checkout, or any other repository mutation.
+- Optional recurring check: a scheduled Hermes job may run the weekly health check read-only (tests, dependency audit, route/README drift) and report. It must not edit, commit, or push without explicit confirmation.
+
 ## Integration and safety boundaries
 - Git discovery and analysis are local and read-only by default. Require explicit confirmation before pull, checkout, commit, push, or other mutations.
 - Cloudflare starts with read-only analytics. Keep credentials outside source control and browser code; never log or expose tokens.
