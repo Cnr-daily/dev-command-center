@@ -40,6 +40,27 @@ async function fetchFromGitHub(path) {
   }
 }
 
+async function handleDispatch(request) {
+  let packet;
+  try {
+    packet = await request.json();
+  } catch {
+    return errorJson('bad_request', 'Invalid JSON body.', 400);
+  }
+  if (packet?.index !== 3001 || packet?.destination !== 'cloudflare_workers') {
+    return errorJson('not_found', 'No route for this API.', 404);
+  }
+  return json({
+    status: 'ok',
+    data: {
+      state: 'ready',
+      state_label: 'Worker inventory (preview)',
+      login_available: false,
+      workers: ['dev-command-center-edge'],
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -72,6 +93,10 @@ export default {
         runtime: 'Cloudflare Workers',
         docs: '/api/status',
       });
+    }
+
+    if (path === '/api/dispatch' && request.method === 'POST') {
+      return await handleDispatch(request);
     }
 
     if (path.startsWith('/api/')) {
