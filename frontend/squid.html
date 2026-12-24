@@ -1,71 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" >
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f6f2">
+    <meta name="theme-color" content="#f2f0e9">
+    <meta name="description" content="Squid proxy status, request activity, and a gated outbound filter for this host.">
     <title>Squid proxy · Dev Command Center</title>
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
     <link rel="stylesheet" href="assets/css/modules.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/motion.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('dc-theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   </head>
   <body class="dashboard-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Workspace navigation">
-        <a class="brand" href="index.html" aria-label="Dev Command Center overview"><span class="brand-mark" aria-hidden="true">DC</span><span class="brand-name">DEV COMMAND<br><b>CENTER</b></span></a>
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="index.html" aria-label="Dev Command Center overview">
+          <span class="brand-mark" aria-hidden="true">DC</span>
+          <span class="brand-name">DEV COMMAND<br><b>CENTER</b></span>
+        </a>
         <p class="nav-label">WORKSPACE</p>
         <nav class="primary-nav" aria-label="Primary navigation">
           <a class="nav-item" href="index.html"><span class="nav-symbol">01</span>Overview</a>
           <a class="nav-item" href="repositories.html"><span class="nav-symbol">02</span>Repositories</a>
           <a class="nav-item" href="workers.html"><span class="nav-symbol">03</span>Cloudflare Workers</a>
           <a class="nav-item is-active" href="squid.html" aria-current="page"><span class="nav-symbol">04</span>Squid proxy</a>
-          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">↗</span>Trading terminal<span class="lab-tag">LAB</span></a>
+          <a class="nav-item" href="model-dashboard.html"><span class="nav-symbol">05</span>Model console</a>
+          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">&#8599;</span>Trading terminal<span class="lab-tag">LAB</span></a>
         </nav>
-        <div class="sidebar-bottom"><span class="sidebar-status" aria-hidden="true"></span><div><span class="sidebar-status-title" id="sidebar-state">LOCAL LINUX HOST</span><span class="sidebar-status-copy" id="sidebar-copy">Checking Squid</span></div></div>
+        <div class="sidebar-bottom">
+          <span class="sidebar-status is-live" aria-hidden="true"></span>
+          <div><span class="sidebar-status-title">LOCAL LINUX HOST</span><span class="sidebar-status-copy">Checking Squid</span></div>
+        </div>
       </aside>
+      <div class="drawer-backdrop" aria-hidden="true"></div>
       <div class="workspace">
-        <header class="topbar"><p class="breadcrumb">DEV COMMAND CENTER <span>/</span> SQUID PROXY</p><span class="preview-label"><i aria-hidden="true"></i> LOCAL SYSTEM</span></header>
+        <header class="topbar">
+          <p class="breadcrumb">Dev Command Center <span>/</span> Squid proxy</p>
+          <div class="topbar-actions">
+            <button class="menu-toggle button button--sm" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        </button>
+          </div>
+        </header>
         <main id="main" class="main-content">
-          <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">LOCAL SYSTEM · CONTROLLED OPERATIONS</p><h1 id="page-title">Squid proxy</h1><p class="intro-copy">Service state, request activity, and a tightly scoped outbound filter for this host.</p></div></section>
 
-          <section class="module-notice" aria-label="Squid inspection status"><span class="notice-mark" aria-hidden="true">i</span><div><strong id="squid-headline">Squid inspection pending</strong><p id="squid-copy">Reading the local service and sanitized configuration. Nothing is changed until you approve an action.</p></div><span class="module-state" id="squid-state">CHECKING</span></section>
+          <section class="page-intro" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">Local system · controlled operations</p>
+              <h1 id="page-title">Squid proxy</h1>
+              <p class="intro-copy">Service state, request activity, and a tightly scoped outbound filter for this host. Every change waits for an exact confirmation.</p>
+            </div>
+            <div class="stamp" aria-hidden="true">SQUID<br><span>LOCAL</span></div>
+          </section>
 
-          <section class="module-layout squid-layout" aria-label="Squid status and controls">
+          <section class="module-notice" aria-label="Squid inspection status">
+            <span class="module-notice__mark" aria-hidden="true">i</span>
+            <div><strong id="squid-headline">Squid inspection pending</strong><p id="squid-copy">Reading the local service and sanitized configuration. Nothing is changed until you approve an action.</p></div>
+            <span class="module-notice__tag" id="squid-state">Checking</span>
+          </section>
+
+          <section class="module-layout" aria-label="Squid status and controls">
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">SERVICE STATUS</p><h2>Local proxy</h2></div><span class="zero-label" id="squid-service-state">CHECKING</span></header>
-              <div class="data-list squid-data">
-                <div class="data-row"><span>Callable address</span><span id="squid-address">—</span></div>
-                <div class="data-row"><span>Service port</span><span id="squid-port">—</span></div>
-                <div class="data-row"><span>Configuration</span><span id="squid-config-state">—</span></div>
-                <div class="data-row"><span>Validation</span><span id="squid-validation">—</span></div>
-                <div class="data-row"><span>Authorization</span><span id="squid-auth">—</span></div>
-                <div class="data-row"><span>Managed filter</span><span id="squid-filter">—</span></div>
+              <header class="panel-top"><div><p class="eyebrow">Service status</p><h2>Local proxy</h2></div><span class="panel-top__tag" id="squid-service-state">Checking</span></header>
+              <div class="panel-body">
+                <div class="data-list">
+                  <div class="data-row"><span class="data-row__key">Callable address</span><span class="data-row__value is-muted" id="squid-address">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Service port</span><span class="data-row__value is-muted" id="squid-port">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Configuration</span><span class="data-row__value is-muted" id="squid-config-state">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Validation</span><span class="data-row__value is-muted" id="squid-validation">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Authorization</span><span class="data-row__value is-muted" id="squid-auth">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Managed filter</span><span class="data-row__value is-muted" id="squid-filter">—</span></div>
+                </div>
+                <p class="muted-footnote" id="squid-endpoint-note">The address is read from the active Squid configuration and local listener state.</p>
               </div>
-              <p class="muted-footnote" id="squid-endpoint-note">The address is read from the active Squid configuration and local listener state.</p>
             </article>
 
-            <article class="module-panel control-panel">
-              <header class="panel-top"><div><p class="eyebrow">OPERATOR CONTROLS</p><h2>Gated actions</h2></div><span class="zero-label" id="control-state">LOCKED</span></header>
-              <p class="panel-description" id="control-description">Local controls require administrator authorization and an exact confirmation phrase.</p>
-              <label class="control-label" for="service-action">Service action</label>
-              <select id="service-action" class="control-input">
-                <option value="start">Start</option>
-                <option value="pause">Pause</option>
-                <option value="resume">Resume</option>
-                <option value="stop">Stop</option>
-              </select>
-              <label class="control-label" for="service-confirm">Service action phrase</label>
-              <input class="control-input" id="service-confirm" type="text" placeholder="STOP SQUID" autocomplete="off" spellcheck="false">
-              <button id="service-request" type="button" class="control-action">Request action</button>
-              <p class="muted-footnote" id="service-note">No service action has been run.</p>
+            <article class="module-panel">
+              <header class="panel-top"><div><p class="eyebrow">Operator controls</p><h2>Gated actions</h2></div><span class="panel-top__tag" id="control-state">Locked</span></header>
+              <div class="panel-body">
+                <p class="panel-description" id="control-description">Local controls require administrator authorization and an exact confirmation phrase.</p>
+                <div class="form-stack">
+                  <div class="form-row"><label class="label" for="service-action">Service action</label><select id="service-action" class="select"><option value="start">Start</option><option value="pause">Pause</option><option value="resume">Resume</option><option value="stop">Stop</option></select></div>
+                  <div class="form-row"><label class="label" for="service-confirm">Service action phrase</label><input class="input" id="service-confirm" type="text" placeholder="STOP SQUID" autocomplete="off" spellcheck="false"></div>
+                  <div class="form-actions"><button id="service-request" class="button button--primary" type="button" disabled>Request action</button></div>
+                  <p class="inline-note" id="service-note">No service action has been run.</p>
+                </div>
+              </div>
             </article>
           </section>
 
-          <section class="module-layout squid-layout" aria-label="Squid request activity">
+          <section class="module-layout" aria-label="Squid request activity">
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">REQUEST ACTIVITY</p><h2>Outbound request log</h2></div><span class="zero-label" id="log-state">—</span></header>
+              <header class="panel-top"><div><p class="eyebrow">Request activity</p><h2>Outbound request log</h2></div><span class="panel-top__tag" id="log-state">—</span></header>
               <div class="log-scroll">
                 <table class="log-table">
                   <thead><tr><th>Time</th><th>Client</th><th>Method</th><th>Destination</th><th>Path</th><th>Status</th><th>Bytes</th></tr></thead>
@@ -75,37 +119,64 @@
               <p class="muted-footnote" id="log-note">Recent entries are read from the local Squid access log. Query strings are omitted.</p>
             </article>
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">CONNECTIONS</p><h2>Connected outbound systems</h2></div><span class="zero-label" id="connections-state">—</span></header>
-              <div class="data-list">
-                <div class="data-row"><span>Authorized networks</span><span id="source-networks">—</span></div>
-                <div class="data-row"><span>Destination request counts</span><span id="outbound-destinations">—</span></div>
-                <div class="data-row"><span>Access log</span><span id="log-summary">—</span></div>
+              <header class="panel-top"><div><p class="eyebrow">Connections</p><h2>Connected outbound systems</h2></div><span class="panel-top__tag" id="connections-state">—</span></header>
+              <div class="panel-body">
+                <div class="data-list">
+                  <div class="data-row"><span class="data-row__key">Authorized networks</span><span class="data-row__value is-muted" id="source-networks">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Destination request counts</span><span class="data-row__value is-muted" id="outbound-destinations">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Access log</span><span class="data-row__value is-muted" id="log-summary">—</span></div>
+                </div>
+                <p class="muted-footnote">Single-address ACLs are not displayed. CIDR and network rules are shown so the view stays useful without exposing every host.</p>
               </div>
-              <p class="muted-footnote">Single-address ACLs are not displayed. CIDR and network rules are shown so the view stays useful without exposing every host.</p>
             </article>
           </section>
 
-          <section class="module-panel filter-panel" aria-labelledby="filter-title">
-            <header class="panel-top"><div><p class="eyebrow">OUTBOUND FILTER</p><h2 id="filter-title">Blocked destination domains</h2></div><span class="zero-label" id="filter-state">LOCKED</span></header>
-            <div class="filter-grid">
-              <label for="domain-input">Domains to block</label>
-              <textarea id="domain-input" rows="4" placeholder="example.com&#10;example.org" spellcheck="false"></textarea>
-              <div class="filter-actions">
-                <button type="button" id="preview-filter">Preview filter</button>
-                <button type="button" id="apply-filter">Apply filter</button>
+          <section class="module-panel" aria-labelledby="filter-title" style="margin-top:16px">
+            <header class="panel-top"><div><p class="eyebrow">Outbound filter</p><h2 id="filter-title">Blocked destination domains</h2></div><span class="panel-top__tag" id="filter-state">Locked</span></header>
+            <div class="panel-body">
+              <div class="form-stack">
+                <div class="form-row"><label class="label" for="domain-input">Domains to block</label><textarea id="domain-input" class="textarea" rows="4" placeholder="example.com&#10;example.org" spellcheck="false"></textarea></div>
+                <div class="form-actions"><button type="button" id="preview-filter" class="button">Preview filter</button><button type="button" id="apply-filter" class="button button--primary">Apply filter</button></div>
+                <div class="form-row"><label class="label" for="filter-confirm">Apply phrase</label><input class="input" id="filter-confirm" type="text" placeholder="APPLY SQUID FILTER" autocomplete="off" spellcheck="false"></div>
+                <pre class="preview-block" id="filter-preview">Preview appears here.</pre>
+                <p class="inline-note" id="filter-note">Filter changes are validated, backed up, and rolled back if Squid rejects them.</p>
               </div>
-              <label for="filter-confirm">Apply phrase</label>
-              <input class="control-input" id="filter-confirm" type="text" placeholder="APPLY SQUID FILTER" autocomplete="off" spellcheck="false">
-              <pre class="preview-block" id="filter-preview">Preview appears here.</pre>
             </div>
-            <p class="muted-footnote" id="filter-note">Filter changes are validated, backed up, and rolled back if Squid rejects them.</p>
           </section>
 
-          <section class="safety-note"><span class="safety-mark" aria-hidden="true">!</span><div><strong>Configuration changes need a recovery path</strong><p>The filter is applied through a root-owned helper only after the exact phrase is entered. Squid validation and rollback are handled before the service is reloaded.</p></div></section>
-          <footer class="page-footer"><span>SQUID · LOCAL LINUX SYSTEM</span><span>NO ACTION WITHOUT CONFIRMATION</span></footer>
+          <section class="module-notice" style="margin-top:16px; border-left-color: var(--accent)">
+            <span class="module-notice__mark" aria-hidden="true">!</span>
+            <div><strong>Configuration changes need a recovery path</strong><p>The filter is applied through a root-owned helper only after the exact phrase is entered. Squid validation and rollback are handled before the service is reloaded.</p></div>
+            <span class="module-notice__tag">Recovery path ready</span>
+          </section>
+
+          <footer class="page-footer"><span>Squid · local Linux system</span><span>No action without confirmation</span></footer>
+
         </main>
       </div>
     </div>
-    <script type="module" src="assets/js/hooks/squid.mjs"></script>
+    <script>
+    (function () {
+      var toggle = document.querySelector('[data-menu-toggle]');
+      var sidebar = document.querySelector('.sidebar');
+      var backdrop = document.querySelector('.drawer-backdrop');
+      if (!toggle || !sidebar) return;
+      function setOpen(open) {
+        sidebar.dataset.open = open ? 'true' : 'false';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (backdrop) backdrop.classList.toggle('is-visible', open);
+      }
+      toggle.addEventListener('click', function () {
+        setOpen(sidebar.dataset.open !== 'true');
+      });
+      if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+      sidebar.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
+      });
+    })();
+  </script>
   </body>
 </html>

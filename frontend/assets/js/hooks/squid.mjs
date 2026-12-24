@@ -50,6 +50,7 @@ const fields = {
   applyFilter: document.getElementById('apply-filter'),
   filterConfirm: document.getElementById('filter-confirm'),
   filterPreview: document.getElementById('filter-preview'),
+  logNote: document.getElementById('log-note'),
   sidebarState: document.getElementById('sidebar-state'),
   sidebarCopy: document.getElementById('sidebar-copy'),
 };

@@ -12,6 +12,8 @@ test:
 	$(PY) -m unittest discover -s backend/tests -v
 	$(PY) -m unittest discover -s frontend/tests -v
 	$(NODE) --test frontend/tests/api-client.test.mjs
+	$(NODE) --test worker/lib/ai.test.mjs
+	$(NODE) --test worker/lib/api.test.mjs
 
 check:
 	$(PY) scripts/check_first_party_lines.py

@@ -1,12 +1,15 @@
-# Changelog
-
-All notable changes to this project are documented here.
-Format based on Keep a Changelog, and this project uses Semantic Versioning.
-
 ## [Unreleased]
 
 ### Added
 
+- Rebuilt the core pages on a shared token and shell system with light/dark themes and a night terminal.
+- Added the Cloudflare Worker with Workers AI, a Durable Object chat session, rate limiting, and a paper-order recommendation endpoint.
+- Added the Cloud AI panel to the trade terminal and the edge status panel to the model console.
+- Fixed Squid hook element lookups and added worker unit tests.
+- Standalone model console at `model-dashboard.html` with a local runtime panel and a Cloudflare Workers AI chat panel.
+- `model_runtime` package with a single-job background worker, isolated JSONL transcripts, and routes 6001-6003.
+- `scripts/model_chat.py`, a Python trigger that enqueues a job, polls it, and prints the final reply or full job JSON.
+- Backend and frontend tests for the model routes, CLI trigger, page wiring, and API packets.
 - Continuous update rules in `agents.md`, including per-session checks, cadence, automation expectations, and the confirmation rule for git mutations.
 - GitHub Actions CI for the backend suite, frontend suite, and repository policy checks.
 - First-party 300-line limit enforcement through `scripts/check_first_party_lines.py`; vendored `trading-brain/skills/` remains exempt.

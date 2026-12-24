@@ -3,42 +3,32 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0E1012">
-    <meta name="description" content="A three-zone quant research console for pairs, stress tests, and Hermes R&D review. No live feed; Alpaca paper asset lists and paper-only orders.">
+    <meta name="theme-color" content="#0d0f11">
+    <meta name="description" content="A three-zone quant research console for pairs, stress tests, and paper trading. No live feed; Alpaca paper asset lists and paper-only orders.">
     <title>Quant bot console · Dev Command Center</title>
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/quant.css">
-    <link rel="stylesheet" href="assets/css/quant-nav.css">
-    <link rel="stylesheet" href="assets/css/quant-layout.css">
-    <link rel="stylesheet" href="assets/css/quant-command.css?v=11">
-    <link rel="stylesheet" href="assets/css/quant-charts.css">
-    <link rel="stylesheet" href="assets/css/quant-tabs.css">
-    <link rel="stylesheet" href="assets/css/quant-ticket.css">
-    <link rel="stylesheet" href="assets/css/quant-recommendation.css">
-    <link rel="stylesheet" href="assets/css/quant-candles.css">
-    <link rel="stylesheet" href="assets/css/quant-chat.css">
-    <link rel="stylesheet" href="assets/css/quant-liquidity.css">
-    <link rel="stylesheet" href="assets/css/quant-research.css">
-    <link rel="stylesheet" href="assets/css/quant-responsive.css">
+    <link rel="stylesheet" href="assets/css/terminal.css">
+    <link rel="stylesheet" href="assets/css/terminal-ai.css">
+    <link rel="stylesheet" href="assets/css/motion.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
   </head>
-  <body class="quant-page">
+  <body class="terminal-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <h1 class="sr-only">Quant bot console</h1>
     <div class="app-window">
       <aside class="rail" aria-label="Quant bot navigation">
         <div class="brand-block">
-                    <a class="brand" href="index.html" aria-label="Dev Command Center overview">
-                      <span class="brand-mark" aria-hidden="true">cTRADER</span>
-                      <span class="brand-sub">QUANT BOT<br><b>CONTROL</b></span>
-                    </a>
-                  </div>
-
+          <a class="brand" href="index.html" aria-label="Dev Command Center overview">
+            <span class="brand-mark" aria-hidden="true">cTRADER</span>
+            <span class="brand-sub">QUANT BOT<br><b>CONTROL</b></span>
+          </a>
+        </div>
         <div class="rail-scroll">
           <p class="nav-label">WORKSPACE</p>
           <nav class="primary-nav" aria-label="Workspace navigation">
             <a class="nav-item is-active" href="#algo"><span class="nav-symbol">A</span>Algo<span class="nav-sub">Kalman / MR</span></a>
-            <a class="nav-item" href="#analyze">Analyze<span class="nav-sub">Hermes R&D</span></a>
+            <a class="nav-item" href="#analyze">Analyze<span class="nav-sub">Hermes R&amp;D</span></a>
             <a class="nav-item" href="#panel-ticket">Paper<span class="nav-sub">Paper orders</span></a>
             <a class="nav-item is-disabled" href="#copy" aria-disabled="true">Copy<span class="nav-sub">Not connected</span></a>
             <a class="nav-item is-disabled" href="#widgets" aria-disabled="true">Widgets<span class="nav-sub">Not connected</span></a>
@@ -48,7 +38,6 @@
             <a class="nav-item is-disabled" href="#deposit" aria-disabled="true">Deposit<span class="nav-sub">No wallet link</span></a>
             <a class="nav-item is-disabled" href="#withdraw" aria-disabled="true">Withdrawal<span class="nav-sub">No wallet link</span></a>
           </nav>
-
           <section class="algo-card" id="algo">
             <div class="card-kicker">ALGORITHM</div>
             <div class="algo-title">Kalman filter &amp; mean reversion</div>
@@ -60,7 +49,6 @@
               <div><dt>Hurst</dt><dd id="algo-hurst">—</dd></div>
             </dl>
           </section>
-
           <section class="rd-card" id="analyze">
             <div class="card-kicker">HERMES R&amp;D</div>
             <button class="rd-trigger" type="button" data-research-open="discover">Quant pair discovery</button>
@@ -68,20 +56,18 @@
             <p class="tiny">Triggers the read-only research workspace.</p>
           </section>
         </div>
-
         <footer class="feed-health">
           <div class="feed-head" id="feed-head"><span>FEED HEALTH</span><i id="feed-dot" aria-hidden="true"></i></div>
           <strong id="feed-state">NO FEED · OFFLINE</strong>
           <small>UTC <span id="utc-clock">--:--:--</span> · NTP +2ms <em>SIM</em></small>
         </footer>
       </aside>
-
       <div class="workspace">
         <header class="command-bar">
           <div class="command-left">
             <div class="breadcrumb">Home <span>/</span> Quant Bot <span>/</span> Control</div>
             <label class="search-pill" for="global-search">
-              <span aria-hidden="true">⌕</span>
+              <span aria-hidden="true">&#8981;</span>
               <input id="global-search" type="search" placeholder="Search CCXT, FX, equities or /hermes" autocomplete="off">
               <kbd>/</kbd>
             </label>
@@ -99,19 +85,18 @@
                 <option value="live">Live Multi-Broker</option>
                 <option value="backtest">Backtest Replay</option>
               </select>
-              <span aria-hidden="true">▾</span>
+              <span aria-hidden="true">&#9662;</span>
             </label>
             <div class="utility-icons" aria-label="Utility">
-              <button type="button" aria-label="Notifications">🔔</button>
-              <button type="button" aria-label="Layout">▦</button>
+              <button type="button" aria-label="Notifications">&#128276;</button>
+              <button type="button" aria-label="Layout">&#9638;</button>
             </div>
           </div>
         </header>
-
         <section class="candle-top" aria-label="Stock candlesticks">
           <article class="panel candle-panel">
             <header class="panel-heading">
-              <div><p class="eyebrow">ALPACA STOCK CANDLES</p><h2>Stock candlesticks</h2></div>
+              <div><p class="eyebrow">Alpaca stock candles</p><h2>Stock candlesticks</h2></div>
               <span class="count-label" id="candles-state">WAITING</span>
             </header>
             <div class="canvas-wrap candle-wrap">
@@ -120,7 +105,6 @@
             <div class="canvas-caption"><span id="candles-meta">No stock loaded</span><span>Daily bars from the configured Alpaca paper account</span></div>
           </article>
         </section>
-
         <div class="desk-bar">
           <div class="desk-market-row">
             <label class="desk-market">Market <select id="market-select"><option value="alpaca">Alpaca · paper</option></select></label>
@@ -142,12 +126,11 @@
           </div>
           <p class="desk-note">Stock pair uses Alpaca 1D candles; manual Y/X paste optional · Paper orders submit to Alpaca paper; live trading disabled</p>
         </div>
-
         <main id="main" class="quant-shell">
           <section class="center-column" aria-label="Pair analytics">
             <article class="panel spread-panel">
               <header class="panel-heading">
-                <div><p class="eyebrow">LIVE SPREAD &amp; Z-SCORE</p><h2>Spread and mean-reversion state</h2></div>
+                <div><p class="eyebrow">Live spread &amp; z-score</p><h2>Spread and mean-reversion state</h2></div>
                 <div class="heading-actions"><span class="paper-tag">PAPER TRADING</span><span class="count-label" id="chart-state">NO DATA</span></div>
               </header>
               <div class="chart-legend">
@@ -161,10 +144,9 @@
               </div>
               <div class="canvas-caption"><span id="chart-meta">No run yet</span><span id="chart-action">—</span></div>
             </article>
-
             <article class="panel overlay-panel">
               <header class="panel-heading">
-                <div><p class="eyebrow">SYNCHRONIZED OVERLAY</p><h2>Y vs X with candle strip</h2></div>
+                <div><p class="eyebrow">Synchronized overlay</p><h2>Y vs X with candle strip</h2></div>
                 <span class="count-label" id="overlay-state">WAITING</span>
               </header>
               <div class="canvas-wrap">
@@ -173,10 +155,9 @@
               </div>
               <div class="canvas-caption"><span id="overlay-meta">No run yet</span><span>Index-aligned unless UTC timestamps are supplied</span></div>
             </article>
-
             <article class="panel matrix-panel">
               <header class="panel-heading matrix-heading">
-                <div><p class="eyebrow">COINTEGRATED PAIRS MATRIX</p><h2>Candidate pairs and audit</h2></div>
+                <div><p class="eyebrow">Cointegrated pairs matrix</p><h2>Candidate pairs and audit</h2></div>
                 <div class="heading-actions">
                   <button class="audit-button" id="audit-active" type="button">Run Hermes Audit +</button>
                   <button class="audit-button" id="hermes-decision" type="button">Hermes Decision</button>
@@ -191,14 +172,11 @@
               <p class="muted-footnote">Research screen only. Multiple comparisons increase false-positive risk. Audit is a stress test, not an execution approval.</p>
             </article>
           </section>
-
-          <aside class="right-column" aria-label="Pair ticket, Hermes chat, and macro calendar">
+          <aside class="right-column" aria-label="Pair ticket, cloud AI, and macro calendar">
             <div class="tab-switcher" role="tablist" aria-label="Right panel tabs">
               <button class="tab is-active" role="tab" aria-selected="true" data-tab="ticket" title="Pair Ticket">Pair</button>
-              <button class="tab" role="tab" aria-selected="false" data-tab="chat" title="Hermes R&D Chat">Hermes R&D</button>
               <button class="tab" role="tab" aria-selected="false" data-tab="calendar" title="Macro Calendar">Calendar</button>
             </div>
-
             <section class="panel tab-panel" id="panel-ticket" role="tabpanel">
               <div class="ticket-banner"><span>PAPER TRADING</span><span>PAPER ORDERS</span></div>
               <div class="ticket-instrument">
@@ -219,33 +197,22 @@
                   <button type="button" id="ticket-side-sell">Sell</button>
                 </div>
                 <div class="ticket-order-grid">
-                  <label>Quantity <span class="stepper"><button type="button" id="ticket-qty-minus" aria-label="Decrease quantity">−</button><input id="ticket-qty" value="1" inputmode="decimal" aria-label="Quantity"><span>Shares</span><button type="button" id="ticket-qty-plus" aria-label="Increase quantity">+</button></span></label>
+                  <label>Quantity <span class="stepper"><button type="button" id="ticket-qty-minus" aria-label="Decrease quantity">&minus;</button><input id="ticket-qty" value="1" inputmode="decimal" aria-label="Quantity"><span>Shares</span><button type="button" id="ticket-qty-plus" aria-label="Increase quantity">+</button></span></label>
                   <label>Limit / stop price <input id="ticket-limit-price" type="number" min="0" step="any" placeholder="Required" disabled></label>
                 </div>
                 <div class="ticket-telemetry"><span>Last <strong id="ticket-last">—</strong></span><span>Bid <strong id="ticket-bid">—</strong></span><span>Ask <strong id="ticket-ask">—</strong></span></div>
                 <button class="order-button" id="place-order" type="button" disabled>Place paper order</button>
                 <p class="ticket-order-status" id="ticket-order-status" role="status">Load a pair and choose an Alpaca stock to enable paper orders.</p>
               </div>
-
               <div class="recommendation" id="recommendation">
-                <div class="recommendation-head"><div><p class="eyebrow">HERMES COUNTERPART</p><h3>Recommended order</h3></div><button class="recommendation-trigger" id="recommend-order" type="button">Get recommendation</button></div><p class="recommendation-status" id="recommend-status" role="status">Ask Hermes for a paper order recommendation for the current ticket.</p>
+                <div class="recommendation-head"><div><p class="eyebrow">Hermes counterpart</p><h3>Recommended order</h3></div><button class="recommendation-trigger" id="recommend-order" type="button">Get recommendation</button></div>
+                <p class="recommendation-status" id="recommend-status" role="status">Ask Hermes for a paper order recommendation for the current ticket.</p>
                 <div class="recommendation-body" id="recommendation-body" hidden><div class="recommendation-verdict"><span class="paper-tag">PAPER ONLY</span><strong id="recommend-action">—</strong><span id="recommend-confidence">—</span></div><dl class="recommendation-grid">
-                    <div><dt>Symbol</dt><dd id="recommend-symbol">—</dd></div><div><dt>Side</dt><dd id="recommend-side">—</dd></div><div><dt>Quantity</dt><dd id="recommend-qty">—</dd></div>
-                    <div><dt>Order type</dt><dd id="recommend-type">—</dd></div><div><dt>Limit / stop</dt><dd id="recommend-price">—</dd></div><div><dt>Time in force</dt><dd id="recommend-tif">—</dd></div>
-                    </dl><p class="recommendation-rationale" id="recommend-rationale">—</p><ul class="recommendation-risks" id="recommend-risks"></ul><div class="recommendation-actions"><button class="recommendation-apply" id="recommend-apply" type="button" disabled>Apply to ticket</button><button class="recommendation-dismiss" id="recommend-dismiss" type="button">Dismiss</button></div><p class="recommendation-source" id="recommend-source">—</p>
+                  <div><dt>Symbol</dt><dd id="recommend-symbol">—</dd></div><div><dt>Side</dt><dd id="recommend-side">—</dd></div><div><dt>Quantity</dt><dd id="recommend-qty">—</dd></div>
+                  <div><dt>Order type</dt><dd id="recommend-type">—</dd></div><div><dt>Limit / stop</dt><dd id="recommend-price">—</dd></div><div><dt>Time in force</dt><dd id="recommend-tif">—</dd></div>
+                </dl><p class="recommendation-rationale" id="recommend-rationale">—</p><ul class="recommendation-risks" id="recommend-risks"></ul><div class="recommendation-actions"><button class="recommendation-apply" id="recommend-apply" type="button" disabled>Apply to ticket</button><button class="recommendation-dismiss" id="recommend-dismiss" type="button">Dismiss</button></div><p class="recommendation-source" id="recommend-source">—</p>
                 </div></div>
             </section>
-
-            <section class="panel tab-panel" id="panel-chat" role="tabpanel" hidden>
-              <div class="chat-head"><span>HERMES R&amp;D CHAT</span><span class="reasoning-tag">ULTRA REASONING</span></div>
-              <div class="chat-log" id="chat-log" aria-live="polite"><p class="chat-empty">Research the pair, the news, or the stress cases.</p></div>
-              <form class="chat-form" id="chat-form">
-                <input id="chat-input" autocomplete="off" placeholder="Ask Hermes to research or audit…" required>
-                <button type="submit" id="chat-send">Send</button>
-              </form>
-              <p class="chat-state" id="chat-state">Idle · solar-mini-4-5 · ultra</p>
-            </section>
-
             <section class="panel tab-panel" id="panel-calendar" role="tabpanel" hidden>
               <div class="calendar-head"><span>MACRO CALENDAR</span><span class="offline-chip">NO FEED</span></div>
               <div class="calendar-empty"><strong>No macro feed configured</strong><p>Connect an economic-calendar or news source to surface high-impact events and trading halts.</p></div>
@@ -254,10 +221,26 @@
                 <div><span>STATUS</span><strong>Offline</strong></div>
               </div>
             </section>
-
+            <section class="panel cloud-panel" aria-labelledby="cloud-title">
+              <header class="panel-heading cloud-heading">
+                <div><p class="eyebrow">Cloudflare edge · ultra reasoning</p><h2 id="cloud-title">Cloud AI</h2></div>
+                <span class="count-label" id="cloud-state">CHECKING</span>
+              </header>
+              <p class="cloud-copy" id="cloud-copy">The trade terminal's model replies run on a Worker with Workers AI and a Durable Object session, so the desk does not need the local runtime for chat.</p>
+              <form class="cloud-form" id="cloud-form">
+                <input id="cloud-input" autocomplete="off" placeholder="Ask about a pair, a risk, or a paper order" required>
+                <button type="submit" id="cloud-send">Ask</button>
+              </form>
+              <div class="cloud-log" id="cloud-log" aria-live="polite"><p class="cloud-empty">Replies from the edge Worker appear here.</p></div>
+              <div class="cloud-recommend">
+                <button type="button" id="cloud-recommend" class="button button--primary">Recommend a paper order</button>
+                <p class="cloud-recommend-status" id="cloud-recommend-status" role="status">Uses the current ticket symbol and the analysis context, if any.</p>
+              </div>
+              <div class="cloud-result" id="cloud-result" hidden></div>
+            </section>
             <article class="panel liquidity-panel">
               <header class="panel-heading">
-                <div><p class="eyebrow">SPLIT LIQUIDITY / OBI</p><h2>Bid, ask, and imbalance</h2></div>
+                <div><p class="eyebrow">Split liquidity / OBI</p><h2>Bid, ask, and imbalance</h2></div>
                 <span class="derived-tag">DERIVED</span>
               </header>
               <div class="depth-bars" id="depth-bars"><div class="depth-empty">No order book feed. Bars appear from a derived quote after a run.</div></div>
@@ -265,10 +248,9 @@
             </article>
           </aside>
         </main>
-
         <section class="research-console" id="research-console" hidden aria-labelledby="research-title">
           <header class="research-heading">
-            <div><p class="eyebrow">HERMES R&D WORKSPACE</p><h2 id="research-title">Pair discovery and stress testing</h2></div>
+            <div><p class="eyebrow">Hermes R&amp;D workspace</p><h2 id="research-title">Pair discovery and stress testing</h2></div>
             <button class="icon-button" id="research-close" type="button" aria-label="Close research workspace">Close</button>
           </header>
           <div class="research-modes" role="tablist" aria-label="Research mode">
@@ -288,12 +270,12 @@
           <pre class="research-output" id="research-output">Ready.</pre>
           <p class="tiny">Broker and exchange references: 12 catalogued; the Alpaca paper adapter is enabled, while live trading remains disabled. Broker credentials stay in the local <code>trading.conf</code> and are never displayed.</p>
         </section>
-
         <div class="toast" id="toast" role="status" hidden></div>
-        <footer class="page-footer"><span>TRADING CONSOLE · PAPER TRADING</span><span>NO LIVE DATA · PAPER ORDERS ONLY · NO FINANCIAL ADVICE</span></footer>
+        <footer class="page-footer"><span>Trading console · paper trading</span><span>No live data · paper orders only · no financial advice</span></footer>
       </div>
     </div>
     <noscript><p class="noscript">This console needs JavaScript for local research and Hermes chat.</p></noscript>
-    <script type="module" src="assets/js/hooks/trading-console.mjs?v=22"></script>
+    <script type="module" src="assets/js/hooks/trading-console.mjs?v=23"></script>
+    <script type="module" src="assets/js/hooks/cloud-ai.mjs?v=1"></script>
   </body>
 </html>

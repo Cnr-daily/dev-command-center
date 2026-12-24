@@ -1,0 +1,4 @@
+# Tests and local-only tooling are not deployed with the static assets.
+tests/
+*.test.mjs
+node_modules/

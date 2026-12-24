@@ -1,83 +1,161 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" >
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f6f2">
+    <meta name="theme-color" content="#f2f0e9">
+    <meta name="description" content="A focused view of the repositories you choose to monitor.">
     <title>Repositories · Dev Command Center</title>
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/shell.css">
     <link rel="stylesheet" href="assets/css/modules.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/motion.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('dc-theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   </head>
   <body class="dashboard-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Workspace navigation">
-        <a class="brand" href="index.html" aria-label="Dev Command Center overview"><span class="brand-mark" aria-hidden="true">DC</span><span class="brand-name">DEV COMMAND<br><b>CENTER</b></span></a>
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="index.html" aria-label="Dev Command Center overview">
+          <span class="brand-mark" aria-hidden="true">DC</span>
+          <span class="brand-name">DEV COMMAND<br><b>CENTER</b></span>
+        </a>
         <p class="nav-label">WORKSPACE</p>
         <nav class="primary-nav" aria-label="Primary navigation">
           <a class="nav-item" href="index.html"><span class="nav-symbol">01</span>Overview</a>
           <a class="nav-item is-active" href="repositories.html" aria-current="page"><span class="nav-symbol">02</span>Repositories</a>
           <a class="nav-item" href="workers.html"><span class="nav-symbol">03</span>Cloudflare Workers</a>
           <a class="nav-item" href="squid.html"><span class="nav-symbol">04</span>Squid proxy</a>
-          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">↗</span>Trading terminal<span class="lab-tag">LAB</span></a>
+          <a class="nav-item" href="model-dashboard.html"><span class="nav-symbol">05</span>Model console</a>
+          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">&#8599;</span>Trading terminal<span class="lab-tag">LAB</span></a>
         </nav>
-        <div class="sidebar-bottom"><span class="sidebar-status" aria-hidden="true"></span><div><span class="sidebar-status-title">LOCAL PREVIEW</span><span class="sidebar-status-copy">No folders scanned</span></div></div>
+        <div class="sidebar-bottom">
+          <span class="sidebar-status" aria-hidden="true"></span>
+          <div><span class="sidebar-status-title">LOCAL PREVIEW</span><span class="sidebar-status-copy">No integrations inspected</span></div>
+        </div>
       </aside>
+      <div class="drawer-backdrop" aria-hidden="true"></div>
       <div class="workspace">
-        <header class="topbar"><p class="breadcrumb">DEV COMMAND CENTER <span>/</span> REPOSITORIES</p><span class="preview-label"><i aria-hidden="true"></i> FRONTEND PREVIEW</span></header>
+        <header class="topbar">
+          <p class="breadcrumb">Dev Command Center <span>/</span> Repositories</p>
+          <div class="topbar-actions">
+            <button class="menu-toggle button button--sm" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        </button>
+          </div>
+        </header>
         <main id="main" class="main-content">
-          <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">LOCAL SOURCE CONTROL</p><h1 id="page-title">Repositories</h1><p class="intro-copy">A focused view of the projects you choose to monitor.</p></div></section>
-          <section class="module-notice" aria-label="Repository connection status"><span class="notice-mark" aria-hidden="true">i</span><div><strong>No repository roots configured</strong><p>This preview has not scanned any folders or read repository data.</p></div><span class="module-state">READ-ONLY BY DEFAULT</span></section>
 
-          <section class="module-layout repo-layout" aria-label="Repository workspace">
+          <section class="page-intro" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">Local source control</p>
+              <h1 id="page-title">Repositories</h1>
+              <p class="intro-copy">A focused view of the projects you choose to monitor, with read-only structure analysis and a public metadata lookup.</p>
+            </div>
+            <div class="stamp" aria-hidden="true">REPOS<br><span>LOCAL</span></div>
+          </section>
+
+          <section class="module-notice" aria-label="Repository connection status">
+            <span class="module-notice__mark" aria-hidden="true">i</span>
+            <div><strong>No repository roots configured</strong><p>This preview has not scanned any folders or read repository data. The lookup below only reads public metadata.</p></div>
+            <span class="module-notice__tag">Read-only by default</span>
+          </section>
+
+          <section class="module-layout" aria-label="Repository workspace">
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">WORKSPACE</p><h2>Selected roots</h2></div><span class="zero-label">NOT CONFIGURED</span></header>
-              <div class="module-empty"><span class="empty-mark" aria-hidden="true">—</span><strong>No local repositories yet</strong><p>After you select a root, this list can show its branch, working-tree state, latest commit, and folder path.</p><button class="preview-action" type="button" disabled aria-describedby="root-action-note">Choose local root</button><small id="root-action-note" class="action-note">Unavailable until the local integration is ready.</small></div>
-              <details class="module-details"><summary>Repository access boundaries</summary><p>Only user-selected local folders will be scanned. The first version is read-only and will not run repository commands or pull changes.</p></details>
+              <header class="panel-top"><div><p class="eyebrow">Workspace</p><h2>Selected roots</h2></div><span class="panel-top__tag">Not configured</span></header>
+              <div class="empty">
+                <span class="empty__mark" aria-hidden="true">—</span>
+                <strong class="empty__title">No local repositories yet</strong>
+                <p class="empty__copy">After you select a root, this list can show its branch, working-tree state, latest commit, and folder path.</p>
+                <button class="button button--quiet empty__action" type="button" disabled aria-describedby="root-action-note">Choose local root</button>
+                <small id="root-action-note" class="inline-note">Unavailable until the local integration is ready.</small>
+              </div>
+              <details class="details"><summary>Repository access boundaries</summary><p>Only user-selected local folders will be scanned. The first version is read-only and will not run repository commands or pull changes.</p></details>
             </article>
 
-            <article class="module-panel analysis-panel">
-              <header class="panel-top"><div><p class="eyebrow">STRUCTURE ANALYSIS</p><h2>Project map</h2></div><span class="zero-label">WAITING</span></header>
-              <p class="panel-description">A bounded summary of folders and files, designed to help you orient before opening a project.</p>
-              <div class="data-list">
-                <div class="data-row"><span>Top-level layout</span><span>Not available</span></div>
-                <div class="data-row"><span>Languages and file types</span><span>Not available</span></div>
-                <div class="data-row"><span>Key project files</span><span>Not available</span></div>
-                <div class="data-row"><span>Dependency summary</span><span>Not available</span></div>
+            <article class="module-panel">
+              <header class="panel-top"><div><p class="eyebrow">Structure analysis</p><h2>Project map</h2></div><span class="panel-top__tag">Waiting</span></header>
+              <div class="panel-body">
+                <p class="panel-description">A bounded summary of folders and files, designed to help you orient before opening a project.</p>
+                <div class="data-list">
+                  <div class="data-row"><span class="data-row__key">Top-level layout</span><span class="data-row__value is-muted">Not available</span></div>
+                  <div class="data-row"><span class="data-row__key">Languages and file types</span><span class="data-row__value is-muted">Not available</span></div>
+                  <div class="data-row"><span class="data-row__key">Key project files</span><span class="data-row__value is-muted">Not available</span></div>
+                  <div class="data-row"><span class="data-row__key">Dependency summary</span><span class="data-row__value is-muted">Not available</span></div>
+                </div>
+                <p class="muted-footnote">Analysis appears after a repository root is selected.</p>
               </div>
-              <p class="muted-footnote">Analysis appears after a repository root is selected.</p>
             </article>
           </section>
 
           <section class="module-layout" aria-label="GitHub repository lookup">
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">ONLINE REPOSITORY</p><h2>GitHub lookup</h2></div><span class="zero-label">PUBLIC METADATA</span></header>
-              <form id="github-form" class="github-form">
-                <label for="github-repository">Owner / repository</label>
-                <input id="github-repository" class="control-input" type="text" placeholder="octocat/Hello-World" autocomplete="off" spellcheck="false">
-                <button id="github-lookup" class="preview-action" type="submit">Look up repository</button>
+              <header class="panel-top"><div><p class="eyebrow">Online repository</p><h2>GitHub lookup</h2></div><span class="panel-top__tag">Public metadata</span></header>
+              <form id="github-form" class="form-stack">
+                <div class="form-row"><label class="label" for="github-repository">Owner / repository</label><input id="github-repository" class="input" type="text" placeholder="octocat/Hello-World" autocomplete="off" spellcheck="false"></div>
+                <div class="form-actions"><button id="github-lookup" class="button button--primary" type="submit">Look up repository</button></div>
+                <p class="inline-note" id="github-note">Reads public repository metadata from the fixed GitHub service. No code is downloaded or executed.</p>
               </form>
-              <p class="muted-footnote" id="github-note">Reads public repository metadata from the fixed GitHub service. No code is downloaded or executed.</p>
             </article>
             <article class="module-panel">
-              <header class="panel-top"><div><p class="eyebrow">REPOSITORY SUMMARY</p><h2>Project snapshot</h2></div><span class="zero-label" id="github-state">WAITING</span></header>
-              <div class="data-list" id="github-result">
-                <div class="data-row"><span>Repository</span><span>—</span></div>
-                <div class="data-row"><span>Default branch</span><span>—</span></div>
-                <div class="data-row"><span>Language</span><span>—</span></div>
-                <div class="data-row"><span>Stars / forks</span><span>—</span></div>
-                <div class="data-row"><span>Last update</span><span>—</span></div>
+              <header class="panel-top"><div><p class="eyebrow">Repository summary</p><h2>Project snapshot</h2></div><span class="panel-top__tag" id="github-state">Waiting</span></header>
+              <div class="panel-body">
+                <div class="data-list" id="github-result">
+                  <div class="data-row"><span class="data-row__key">Repository</span><span class="data-row__value is-muted">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Default branch</span><span class="data-row__value is-muted">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Language</span><span class="data-row__value is-muted">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Stars / forks</span><span class="data-row__value is-muted">—</span></div>
+                  <div class="data-row"><span class="data-row__key">Last update</span><span class="data-row__value is-muted">—</span></div>
+                </div>
+                <p class="muted-footnote" id="github-copy">Enter a public repository to read its summary.</p>
               </div>
-              <p class="muted-footnote" id="github-copy">Enter a public repository to read its summary.</p>
             </article>
           </section>
 
-          <footer class="page-footer"><span>REPOSITORIES · LOCAL SCOPE</span><span>NO AUTOMATIC PULLS OR CODE UPLOADS</span></footer>
+          <footer class="page-footer"><span>Repositories · local scope</span><span>No automatic pulls or code uploads</span></footer>
+
         </main>
       </div>
     </div>
-    <script type="module" src="assets/js/hooks/repositories.mjs"></script>
+    <script>
+    (function () {
+      var toggle = document.querySelector('[data-menu-toggle]');
+      var sidebar = document.querySelector('.sidebar');
+      var backdrop = document.querySelector('.drawer-backdrop');
+      if (!toggle || !sidebar) return;
+      function setOpen(open) {
+        sidebar.dataset.open = open ? 'true' : 'false';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (backdrop) backdrop.classList.toggle('is-visible', open);
+      }
+      toggle.addEventListener('click', function () {
+        setOpen(sidebar.dataset.open !== 'true');
+      });
+      if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+      sidebar.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
+      });
+    })();
+  </script>
   </body>
 </html>

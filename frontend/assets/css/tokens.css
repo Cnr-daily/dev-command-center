@@ -1,31 +1,134 @@
+/* Design tokens: one palette, two moods, plus the terminal's night shift. */
 :root {
   color-scheme: light;
-  --ink: #1d2520;
-  --ink-soft: #445149;
-  --ink-muted: #78847c;
-  --canvas: #f3f6f2;
-  --surface: #ffffff;
-  --surface-soft: #f8faf7;
-  --line: #e2e8e1;
-  --line-strong: #cfd8cf;
-  --accent: #28795c;
-  --accent-soft: #e5f2eb;
-  --warn: #a46a23;
-  --warn-soft: #fbf3e6;
-  --sidebar: #17201b;
-  --sidebar-ink: #f2f5f2;
-  --sidebar-muted: #9aa89e;
-  --terminal: #101512;
-  --terminal-surface: #161d19;
-  --terminal-raised: #1c2520;
-  --terminal-line: #29352e;
-  --terminal-ink: #edf2ed;
-  --terminal-muted: #93a197;
-  --terminal-accent: #9bd6b5;
-  --font-ui: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --paper: #f2f0e9;
+  --paper-deep: #e9e6db;
+  --surface: #fbfaf6;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eceae1;
+  --ink: #191d1a;
+  --ink-soft: #3c443f;
+  --ink-muted: #6b736c;
+  --ink-faint: #8b918a;
+  --line: #d9d7cc;
+  --line-strong: #bdbdb0;
+  --accent: #1f6f52;
+  --accent-strong: #14533d;
+  --accent-wash: #dfe9e0;
+  --signal: #b4691f;
+  --signal-wash: #f3e7d3;
+  --danger: #9f3b32;
+  --danger-wash: #f3e0dd;
+  --focus: #1f6f52;
+  --grid: rgba(25, 29, 26, 0.055);
+  --shadow: 0 1px 0 rgba(25, 29, 26, 0.04), 0 18px 40px -28px rgba(25, 29, 26, 0.45);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-ui: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --font-size-2xl: clamp(2.25rem, 1.8rem + 2.4vw, 3.75rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-xs: 4px;
   --radius-sm: 7px;
   --radius-md: 11px;
   --radius-lg: 16px;
-  --sidebar-width: 236px;
+  --radius-pill: 999px;
+  --sidebar-width: 242px;
+  --topbar-height: 54px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 520ms;
+  --measure: 68ch;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111412;
+  --paper-deep: #171b18;
+  --surface: #191d1a;
+  --surface-raised: #20251f;
+  --surface-sunken: #101311;
+  --ink: #e9ece7;
+  --ink-soft: #c2c9c2;
+  --ink-muted: #98a19a;
+  --ink-faint: #727b74;
+  --line: #2b312c;
+  --line-strong: #3d453e;
+  --accent: #7fc9a2;
+  --accent-strong: #a5d9b9;
+  --accent-wash: #1c2b22;
+  --signal: #d9a566;
+  --signal-wash: #2b241a;
+  --danger: #e08b82;
+  --danger-wash: #2d1e1c;
+  --focus: #7fc9a2;
+  --grid: rgba(233, 236, 231, 0.05);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111412;
+    --paper-deep: #171b18;
+    --surface: #191d1a;
+    --surface-raised: #20251f;
+    --surface-sunken: #101311;
+    --ink: #e9ece7;
+    --ink-soft: #c2c9c2;
+    --ink-muted: #98a19a;
+    --ink-faint: #727b74;
+    --line: #2b312c;
+    --line-strong: #3d453e;
+    --accent: #7fc9a2;
+    --accent-strong: #a5d9b9;
+    --accent-wash: #1c2b22;
+    --signal: #d9a566;
+    --signal-wash: #2b241a;
+    --danger: #e08b82;
+    --danger-wash: #2d1e1c;
+    --focus: #7fc9a2;
+    --grid: rgba(233, 236, 231, 0.05);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* The trading terminal stays on the night desk regardless of page preference. */
+.terminal-page {
+  --paper: #0d0f11;
+  --paper-deep: #14171a;
+  --surface: #171a1d;
+  --surface-raised: #1d2126;
+  --surface-sunken: #0b0d0f;
+  --ink: #e9ece9;
+  --ink-soft: #c2c8c4;
+  --ink-muted: #98a19c;
+  --ink-faint: #6f7872;
+  --line: #2a2f34;
+  --line-strong: #3d444b;
+  --accent: #8ed9ae;
+  --accent-strong: #a8e6c0;
+  --accent-wash: #16251c;
+  --signal: #d9a566;
+  --signal-wash: #2a2318;
+  --danger: #e08b82;
+  --danger-wash: #2d1e1c;
+  --focus: #8ed9ae;
+  --grid: rgba(233, 236, 233, 0.045);
+  --shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
 }

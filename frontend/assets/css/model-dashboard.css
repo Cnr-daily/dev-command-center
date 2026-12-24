@@ -1,0 +1,166 @@
+/* Model console: runtime status, edge panel, and a quiet conversation column. */
+.model-page .main-content { max-width: 1180px; }
+.console-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.65fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.console-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.reasoning-tag {
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--accent-strong);
+  font-size: 9px;
+}
+.chat-log {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+  padding: 18px 16px;
+  overflow-y: auto;
+  max-height: 420px;
+  min-height: 220px;
+  background: var(--paper);
+}
+.chat-message {
+  max-width: 88%;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) 2px;
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.chat-message.is-user {
+  justify-self: end;
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+.chat-message--loading { display: flex; align-items: center; gap: 10px; color: var(--ink-muted); }
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.chat-empty { color: var(--ink-faint); font-size: 12px; }
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.chat-form .input { flex: 1; }
+.chat-state {
+  padding: 0 16px 14px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+.console-side { display: grid; gap: 16px; align-content: start; }
+.side-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 14px 16px;
+}
+.side-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.job-detail {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.side-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.side-facts dt { color: var(--ink-faint); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+.side-facts dd { margin: 3px 0 0; color: var(--ink-soft); font-family: var(--font-mono); font-size: 11px; }
+.recent-list { display: grid; gap: 0; margin-top: 10px; }
+.recent-job {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.recent-job:last-child { border-bottom: 0; }
+.recent-job strong { color: var(--ink-soft); font-weight: 500; }
+.recent-job span { color: var(--ink-faint); font-family: var(--font-mono); font-size: 9.5px; }
+.side-empty { color: var(--ink-faint); font-size: 11px; }
+.boundary-card p { margin: 10px 0 0; color: var(--ink-muted); font-size: 11px; line-height: 1.55; }
+
+.edge-log {
+  display: grid;
+  gap: 10px;
+  max-height: 240px;
+  margin-top: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.edge-message {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.edge-message.is-user { background: var(--accent-wash); color: var(--ink); }
+.edge-message.status { color: var(--ink-faint); font-size: 10.5px; }
+
+@media (max-width: 900px) {
+  .console-layout { grid-template-columns: 1fr; }
+  .console-panel { min-height: 340px; }
+  .chat-log { max-height: 340px; }
+}
