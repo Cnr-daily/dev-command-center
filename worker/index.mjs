@@ -23,7 +23,7 @@ const MIME_TYPES = {
 async function fetchFromGitHub(path) {
   if (path.includes('..') || path.includes('//')) return null;
   if (assetCache.has(path)) return assetCache.get(path);
-  const url = `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/frontend${path}`;
+  const url = `https://cdn.jsdelivr.net/gh/Cnr-daily/dev-command-center@main/frontend${path}`;
   try {
     const response = await fetch(url);
     if (!response.ok) return null;
