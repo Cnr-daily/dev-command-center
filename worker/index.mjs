@@ -25,13 +25,21 @@ export default {
       return await handleRecommendation(request, env, url);
     }
 
-    if (path === '/api' || path === '/') {
+    if (path === '/api') {
       return json({
         service: 'dev-command-center-edge',
         model: env.MODEL || 'unset',
         runtime: 'Cloudflare Workers',
         docs: '/api/status',
       });
+    }
+
+    if (path.startsWith('/api/')) {
+      return errorJson('not_found', 'No route for this path.', 404);
+    }
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
     return errorJson('not_found', 'No route for this path.', 404);
