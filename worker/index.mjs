@@ -2,6 +2,7 @@ import { handleChat, handleSession, handleRecommendation, handleStatus, json, er
 
 const GITHUB_REPO = 'Cnr-daily/dev-command-center';
 const GITHUB_BRANCH = 'main';
+const ASSET_CACHE_VERSION = '20261224b';
 const assetCache = new Map();
 
 const MIME_TYPES = {
@@ -22,8 +23,9 @@ const MIME_TYPES = {
 
 async function fetchFromGitHub(path) {
   if (path.includes('..') || path.includes('//')) return null;
-  if (assetCache.has(path)) return assetCache.get(path);
-  const url = `https://cdn.jsdelivr.net/gh/Cnr-daily/dev-command-center@main/frontend${path}?v=20261224b`;
+  const cacheKey = `${path}?v=${ASSET_CACHE_VERSION}`;
+  if (assetCache.has(cacheKey)) return assetCache.get(cacheKey);
+  const url = `https://cdn.jsdelivr.net/gh/Cnr-daily/dev-command-center@main/frontend${path}?v=${ASSET_CACHE_VERSION}`;
   try {
     const response = await fetch(url);
     if (!response.ok) return null;
@@ -31,7 +33,7 @@ async function fetchFromGitHub(path) {
     const extension = path.slice(path.lastIndexOf('.')).toLowerCase();
     const type = MIME_TYPES[extension] || 'application/octet-stream';
     const cached = { body, type };
-    assetCache.set(path, cached);
+    assetCache.set(cacheKey, cached);
     return new Response(cached.body, {
       headers: { 'Content-Type': cached.type, 'Cache-Control': 'public, max-age=3600' },
     });
