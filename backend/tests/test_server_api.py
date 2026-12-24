@@ -109,6 +109,7 @@ class FlaskHostTests(unittest.TestCase):
             (3001, "cloudflare_workers", "not_connected"),
             (4001, "squid_proxy", "active"),
             (5001, "trading_terminal", "quant_lab_ready"),
+            (6001, "model_dashboard", "ready"),
         )
         for index, destination, expected_state in cases:
             with self.subTest(index=index):
@@ -235,7 +236,7 @@ class FlaskHostTests(unittest.TestCase):
         response = self.client.get("/api/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["status"], "ready")
-        self.assertEqual(response.get_json()["route_count"], 19)
+        self.assertEqual(response.get_json()["route_count"], 22)
 
     def test_squid_status_returns_realistic_data_shape(self):
         response = self.client.post(

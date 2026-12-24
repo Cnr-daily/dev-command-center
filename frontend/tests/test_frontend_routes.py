@@ -4,7 +4,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "repositories.html", "workers.html", "squid.html", "trading-terminal.html")
+PAGES = ("index.html", "repositories.html", "workers.html", "squid.html", "model-dashboard.html", "trading-terminal.html")
 
 
 class RouteParser(HTMLParser):
@@ -111,11 +111,12 @@ class FrontendRouteTests(unittest.TestCase):
         self.assertIn("flex: 1 1 auto", css)
         self.assertIn('class="sr-only">Account', html)
         self.assertNotIn("<span>ACCOUNT</span>", html)
-        self.assertIn("hermes-chat.mjs?v=12", console)
+        self.assertIn("cloud-ai.mjs?v=1", html)
+        self.assertNotIn("id=\"panel-chat\"", console)
 
     def test_frontend_ui_has_no_api_or_hook_indications(self):
         html = " ".join((ROOT / name).read_text(encoding="utf-8").lower() for name in PAGES)
-        hook_names = ("repositories.mjs", "workers.mjs", "squid.mjs", "desk-console.mjs", "hermes-chat.mjs")
+        hook_names = ("repositories.mjs", "workers.mjs", "squid.mjs", "desk-console.mjs")
         js = " ".join(
             (ROOT / "assets/js/hooks" / name).read_text(encoding="utf-8").lower()
             for name in hook_names
@@ -145,7 +146,8 @@ class FrontendRouteTests(unittest.TestCase):
             for marker in markers:
                 self.assertNotIn(marker, text, msg=f"{label} still shows {marker!r}")
         self.assertIn("ultra reasoning", html)
-        self.assertIn("idle · solar-mini-4-5 · ultra", js)
+        self.assertIn("cloud-ai.mjs?v=1", html)
+        self.assertIn("llama-3.3-70b", html)
         self.assertIn("broker and exchange references", html)
 
     def test_sidebar_routes_to_each_module(self):

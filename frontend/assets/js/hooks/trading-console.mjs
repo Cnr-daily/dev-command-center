@@ -1,5 +1,4 @@
 import * as terminalApi from '../api/terminal.mjs?v=2';
-import { mountChat } from './hermes-chat.mjs?v=12';
 import { mountResearch } from './research-console.mjs?v=8';
 import { mountDesk } from './desk-console.mjs?v=8';
 
@@ -60,7 +59,7 @@ function switchTab(name) {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   });
-  ["ticket", "chat", "calendar"].forEach((panel) => {
+  ["ticket", "calendar"].forEach((panel) => {
     const element = $(`panel-${panel}`);
     if (element) element.hidden = panel !== name;
   });
@@ -179,14 +178,6 @@ function mount() {
     decisionButton: $("#hermes-decision"),
   });
 
-  mountChat({
-    log: $("#chat-log"),
-    form: $("#chat-form"),
-    input: $("#chat-input"),
-    send: $("#chat-send"),
-    status: $("#chat-state"),
-    getContext: () => deskApi?.getContext?.() ?? '',
-  });
 
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => switchTab(tab.dataset.tab));
@@ -203,7 +194,7 @@ function mount() {
   search?.addEventListener("input", () => {
     const value = search.value.trim();
     if (value.startsWith("/hermes")) {
-      switchTab("chat");
+      switchTab("calendar");
       const chat = $("chat-input");
       if (chat) chat.value = value.slice(7).trim();
       return;
