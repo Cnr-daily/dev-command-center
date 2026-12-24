@@ -1,5 +1,45 @@
 import { handleChat, handleSession, handleRecommendation, handleStatus, json, errorJson, readJson } from './lib/api.mjs';
 
+const GITHUB_REPO = 'Cnr-daily/dev-command-center';
+const GITHUB_BRANCH = 'main';
+const assetCache = new Map();
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+};
+
+async function fetchFromGitHub(path) {
+  if (path.includes('..') || path.includes('//')) return null;
+  if (assetCache.has(path)) return assetCache.get(path);
+  const url = `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/frontend${path}`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const body = await response.blob();
+    const extension = path.slice(path.lastIndexOf('.')).toLowerCase();
+    const type = MIME_TYPES[extension] || 'application/octet-stream';
+    const cached = { body, type };
+    assetCache.set(path, cached);
+    return new Response(cached.body, {
+      headers: { 'Content-Type': cached.type, 'Cache-Control': 'public, max-age=3600' },
+    });
+  } catch {
+    return null;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -41,6 +81,10 @@ export default {
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }
+
+    const assetPath = path === '/' ? '/index.html' : path;
+    const remote = await fetchFromGitHub(assetPath);
+    if (remote) return remote;
 
     return errorJson('not_found', 'No route for this path.', 404);
   },
