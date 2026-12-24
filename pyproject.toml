@@ -2,7 +2,7 @@
 # dependencies are installed from backend/requirements.txt.
 [project]
 name = "dev-command-center"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first developer dashboard and integration hub"
 requires-python = ">=3.11"
 

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f3">
+    <meta name="description" content="A direct model console for Solar Mini 4.5 with ultra reasoning.">
+    <title>Model console · Dev Command Center</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/model-dashboard.css">
+    <link rel="stylesheet" href="assets/css/model-dashboard-chat.css">
+    <link rel="stylesheet" href="assets/css/model-dashboard-side.css">
+    <link rel="stylesheet" href="assets/css/model-dashboard-responsive.css">
+  </head>
+  <body class="dashboard-page model-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="index.html" aria-label="Dev Command Center overview">
+          <span class="brand-mark" aria-hidden="true">DC</span>
+          <span class="brand-name">DEV COMMAND<br><b>CENTER</b></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-item" href="index.html"><span class="nav-symbol">01</span>Overview</a>
+          <a class="nav-item" href="repositories.html"><span class="nav-symbol">02</span>Repositories</a>
+          <a class="nav-item" href="workers.html"><span class="nav-symbol">03</span>Cloudflare Workers</a>
+          <a class="nav-item" href="squid.html"><span class="nav-symbol">04</span>Squid proxy</a>
+          <a class="nav-item is-active" href="model-dashboard.html" aria-current="page"><span class="nav-symbol">05</span>Model console</a>
+          <a class="nav-item nav-terminal" href="trading-terminal.html"><span class="nav-symbol">↗</span>Trading terminal<span class="lab-tag">LAB</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="sidebar-status" aria-hidden="true"></span>
+          <div><span class="sidebar-status-title">MODEL RUNTIME</span><span class="sidebar-status-copy">Local Hermes · Solar Mini 4.5</span></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <p class="breadcrumb">DEV COMMAND CENTER <span>/</span> MODEL CONSOLE</p>
+          <span class="preview-label"><i aria-hidden="true"></i> LOCAL MODEL</span>
+        </header>
+
+        <main id="main" class="main-content">
+          <section class="page-intro" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">DIRECT MODEL ACCESS</p>
+              <h1 id="page-title">Model console</h1>
+              <p class="intro-copy">Ask Solar Mini 4.5 a question with ultra reasoning. Jobs queue behind one worker and return the final reply.</p>
+            </div>
+            <span class="model-stamp" aria-hidden="true">SM4.5<br><span>ULTRA</span></span>
+          </section>
+
+          <section class="model-status-grid" aria-label="Model runtime status">
+            <article class="model-card">
+              <div class="model-card-head">
+                <span class="card-label">MODEL</span>
+                <span class="runtime-state is-stopped" id="runtime-state">Stopped</span>
+              </div>
+              <p class="model-id">upstage/solar-mini-4-5:free</p>
+              <p class="model-reasoning">Ultra reasoning · one job at a time</p>
+              <dl class="model-facts">
+                <div><dt>Runtime</dt><dd id="runtime-state-2">Stopped</dd></div>
+                <div><dt>Queued</dt><dd id="pending-count">0</dd></div>
+                <div><dt>Recent jobs</dt><dd id="recent-count">0</dd></div>
+              </dl>
+            </article>
+            <article class="trigger-card">
+              <p class="card-label">PYTHON TRIGGER</p>
+              <h2>Ask without the browser.</h2>
+              <p>The same queue is available from a Python process. The command waits for the job and prints the reply.</p>
+              <code class="trigger-code">.venv/bin/python scripts/model_chat.py --message "Explain ultra reasoning"</code>
+              <p class="tiny">Run the dashboard first: <code>.venv/bin/python server.py</code></p>
+            </article>
+          </section>
+
+          <section class="console-layout" aria-label="Model conversation">
+            <section class="console-panel">
+              <header class="console-head"><span>MODEL CONSOLE</span><span class="reasoning-tag">ULTRA REASONING</span></header>
+              <div class="chat-log" id="chat-log" aria-live="polite">
+                <p class="chat-empty">Ask a question, or trigger the same runtime from Python.</p>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <input id="chat-input" autocomplete="off" placeholder="Ask Solar Mini 4.5…" required>
+                <button type="submit" id="chat-send">Send</button>
+              </form>
+              <p class="chat-state" id="chat-state">Idle · solar-mini-4-5 · ultra</p>
+            </section>
+
+            <aside class="console-side">
+              <section class="side-card">
+                <div class="side-card-head"><span>JOB</span><span id="job-state">Idle</span></div>
+                <p class="job-detail" id="job-detail">No active job</p>
+                <dl class="side-facts">
+                  <div><dt>Session</dt><dd id="job-session">—</dd></div>
+                  <div><dt>Elapsed</dt><dd id="job-elapsed">0s</dd></div>
+                </dl>
+              </section>
+              <section class="side-card">
+                <div class="side-card-head"><span>RECENT JOBS</span><span id="recent-count-2">0</span></div>
+                <div class="recent-list" id="recent-jobs"><p class="side-empty">No jobs yet.</p></div>
+              </section>
+              <section class="side-card boundary-card">
+                <div class="side-card-head"><span>BOUNDARY</span></div>
+                <p>The console returns model text only. It does not execute commands, place orders, or read local files.</p>
+              </section>
+            </aside>
+          </section>
+
+          <footer class="page-footer"><span>DEV COMMAND CENTER</span><span>LOCAL MODEL · ULTRA REASONING</span></footer>
+        </main>
+      </div>
+    </div>
+    <script type="module">
+    import { mountChat } from './assets/js/hooks/model-dashboard.mjs?v=2';
+    mountChat({
+      log: document.querySelector('#chat-log'),
+      form: document.querySelector('#chat-form'),
+      input: document.querySelector('#chat-input'),
+      send: document.querySelector('#chat-send'),
+      status: document.querySelector('#chat-state'),
+      jobDetail: document.querySelector('#job-detail'),
+      jobState: document.querySelector('#job-state'),
+      jobSession: document.querySelector('#job-session'),
+      jobElapsed: document.querySelector('#job-elapsed'),
+      recentJobs: document.querySelector('#recent-jobs'),
+      recentCount: document.querySelector('#recent-count'),
+      recentCount2: document.querySelector('#recent-count-2'),
+      runtimeNode: document.querySelector('#runtime-state'),
+      runtimeState2: document.querySelector('#runtime-state-2'),
+      pendingNode: document.querySelector('#pending-count'),
+    });
+  </script>
+  </body>
+</html>

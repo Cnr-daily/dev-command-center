@@ -87,6 +87,9 @@ The API engine uses the integer `index` as a direct dictionary key, then a separ
 | 5009 | `trading_terminal` | Fetch Alpaca stock or crypto candlesticks (bars) for a symbol/timeframe |
 | 5010 | `trading_terminal` | Queue a Hermes paper order recommendation for the current desk pair and ticket |
 | 5011 | `trading_terminal` | Poll a Hermes paper order recommendation job |
+| 6001 | `model_dashboard` | Model, reasoning, runtime state, queue depth, and recent jobs |
+| 6002 | `model_dashboard` | Enqueue a standalone model console job |
+| 6003 | `model_dashboard` | Poll a standalone model console job |
 
 ### Terminal API/hook index
 
@@ -104,13 +107,36 @@ The API engine uses the integer `index` as a direct dictionary key, then a separ
 | `hermes_recommend` | 5010 | `order-recommendation` | Queue a Hermes paper order recommendation for the current desk pair and ticket |
 | `hermes_recommend_status` | 5011 | `order-recommendation` | Poll a Hermes paper order recommendation job |
 
+### Model API/hook index
+
+| Operation | Index | Frontend hook | Purpose |
+|---|---:|---|---|
+| `status` | 6001 | `model-dashboard` | Model/reasoning metadata, runtime state, queue depth, and recent jobs |
+| `start` | 6002 | `model-dashboard` | Enqueue a standalone model console job |
+| `poll` | 6003 | `model-dashboard` | Poll a standalone model console job |
+
 These are initial internal route IDs. Keep this map synchronized across sessions: whenever a route, frontend hook, or module changes, update the route registry, frontend hook, tests, and this README in the same change. Before closing a session, cross-check every frontend index against the registry and documentation. The overview, repository, Cloudflare, and unconfigured paths remain preview/disconnected states; Squid reads local status/log data, Cloudflare reads only with OAuth authorization, and the trading page is a three-zone quant research console with Alpaca stock-candle analysis, pair discovery/stress, and a background Hermes chat worker. Live execution stays disabled; paper orders submit only to Alpaca's paper account.
+
+The model console is a separate model-text surface on the same loopback host. Routes 6001-6003 expose its metadata, enqueue a job, and poll that job; the worker runs one Hermes CLI process at a time and returns only the final reply. It keeps its own JSONL transcripts under `backend/model/chat/` and never reads or writes trading sessions. The page and `scripts/model_chat.py` share the same queue, so a browser job and a Python-triggered job are processed sequentially by one worker.
 
 The repo-local trading brain lives in `trading-brain/`; `scripts/install-trading-brain.sh` syncs its skills into the Hermes profile. Routes 5003-5006 add read-only discovery/stress research and the chat job queue; routes 5007-5011 add paper-only Alpaca asset listing (with a symbol filter), paper order submission, stock/crypto candle fetching, and Hermes paper order recommendations (5010-5011). The recommendation is a proposal only: the frontend applies it to the paper ticket and the operator submits it through 5008; nothing is executed by the worker. The plugin allowlist and max_symbols in `backend/trading/plugins.conf` govern external plugins only; the paper asset, order, candle, and recommendation routes use the broker credentials directly and list active, tradable equities/ETFs (options and crypto are excluded). The worker runs one Hermes CLI process per job, returns only the final reply, and does not expose a shell, prompts, transcripts, or secrets.
 
 The Notice bot (`backend/command_center/modules/trading_terminal/notice_bot.py`, with `notice_core.py`, `notice_platforms.py`, and `notice_service.py`) reads the Hermes decision journal, posts only paper trades above the configured win-rate/reward-risk thresholds to Discord or the console, and records human APPROVE/REJECT responses. It is disabled and dry-run by default, never places orders, and needs a Discord bot token, channel ID, and owner ID in `trading.conf` or `DISCORD_BOT_TOKEN` for live notices. Test with `python scripts/notice_bot.py --status` and `--once --dry-run`; enable with `enabled = true`, `dry_run = false`, and `platform = discord`. Instagram/Mastodon adapters can be added in `notice_platforms.py` behind the same `PlatformAdapter` interface.
 
 The Alpaca API engine reads `backend/trading/trading.conf` or `$TRADING_CONFIG`; run `python scripts/check_alpaca.py` to print the config path, redacted key ID prefix/length, secret length, and the paper-account HTTP result without exposing the secret. A 401 means Alpaca is rejecting the key pair, not that the engine cannot read the file. The asset list caches the full equity/ETF catalogue for 60 seconds server-side so the desk's symbol filter searches without re-fetching the 15 MB response; candles fall back from recent SIP data to the IEX feed when the account is not licensed for the latest SIP bars.
+
+## Model console
+
+Open `model-dashboard.html` after starting the dashboard (`make run` or `.venv/bin/python server.py`) and use the printed URL; if port 5000 is busy, the server prints the next free loopback port. The page shows model/reasoning metadata, runtime state, queue depth, recent jobs, and a chat thread. Jobs run one at a time and return only the final reply.
+
+The same queue can be triggered by a Python process:
+
+```sh
+.venv/bin/python scripts/model_chat.py --message "Explain ultra reasoning"
+.venv/bin/python scripts/model_chat.py --message "..." --session my-session --json
+```
+
+The script waits for the job, prints the reply (or the full job object with `--json`), and exits nonzero on a model error or timeout. Set `MODEL_DASHBOARD_MODEL`, `MODEL_DASHBOARD_REASONING`, `MODEL_DASHBOARD_TIMEOUT`, `MODEL_CHAT_DIR`, or `HERMES_BIN` to override the defaults. The console writes only model text and does not execute commands, place orders, or read local files.
 
 ## Development
 
@@ -127,16 +153,18 @@ The canonical test runner is standard-library `unittest`; `pyproject.toml` holds
 
 ## Automatic test-file cleanup
 
-At the end of a task, automatically remove one-off test files created only for that task after they have passed and served their purpose. Retain the durable regression/contract suite (`backend/tests/test_server_api.py`, `frontend/tests/test_frontend_contract.py`, `frontend/tests/test_frontend_routes.py`, and `frontend/tests/api-client.test.mjs`) because those tests protect ongoing routing, safety, and UI contracts; do not delete them automatically after a run.
+At the end of a task, automatically remove one-off test files created only for that task after they have passed and served their purpose. Retain the durable regression/contract suite (`backend/tests/test_server_api.py`, `backend/tests/test_model_dashboard.py`, `backend/tests/test_model_chat_cli.py`, `frontend/tests/test_frontend_contract.py`, `frontend/tests/test_frontend_routes.py`, and `frontend/tests/api-client.test.mjs`) because those tests protect ongoing routing, safety, and UI contracts; do not delete them automatically after a run.
 
 ## Project map
 
 - `agents.md` — implementation gates, safety boundaries, session notes, and file-size limit.
 - `frontend/` — reviewable pages and frontend API hooks.
 - `backend/` — Flask host, indexed API engine, and per-feature modules.
+- `backend/command_center/model_runtime/` — generic model worker, transcript bridge, and dashboard handlers.
+- `frontend/model-dashboard.html` — standalone model console page.
 - `docs/` — architecture, security boundaries, and staged roadmap.
 - `Second Brain/` — brief session notes by general focus area.
 
 ## Safety and development order
 
-Start integrations in a disconnected/read-only state. Cloudflare credentials stay server-side; Squid operations are restricted to the user's local system and need explicit confirmation before changes; the trading page remains a paper trading console with orderable-stock lists, paper-only orders, and stock candles, while live execution stays disabled. The Notice bot is disabled/dry-run by default, posts only above-threshold Hermes paper decisions to Discord/console, records human approvals, and never places orders; live Discord requires a bot token, channel, and owner ID configured server-side. Complete and review each frontend feature before implementing its backend behavior. Run the backend and frontend test instructions in their respective README files. Do not commit tokens, proxy credentials, or private repository data.
+Start integrations in a disconnected/read-only state. Cloudflare credentials stay server-side; Squid operations are restricted to the user's local system and need explicit confirmation before changes; the trading page remains a paper trading console with orderable-stock lists, paper-only orders, and stock candles, while live execution stays disabled. The model console is model-text only: it returns replies from the configured model and never executes commands, places orders, or reads local files. The Notice bot is disabled/dry-run by default, posts only above-threshold Hermes paper decisions to Discord/console, records human approvals, and never places orders; live Discord requires a bot token, channel, and owner ID configured server-side. Complete and review each frontend feature before implementing its backend behavior. Run the backend and frontend test instructions in their respective README files. Do not commit tokens, proxy credentials, or private repository data.

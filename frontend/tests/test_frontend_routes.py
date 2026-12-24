@@ -4,7 +4,14 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "repositories.html", "workers.html", "squid.html", "trading-terminal.html")
+PAGES = (
+    "index.html",
+    "repositories.html",
+    "workers.html",
+    "squid.html",
+    "model-dashboard.html",
+    "trading-terminal.html",
+)
 
 
 class RouteParser(HTMLParser):
@@ -115,7 +122,14 @@ class FrontendRouteTests(unittest.TestCase):
 
     def test_frontend_ui_has_no_api_or_hook_indications(self):
         html = " ".join((ROOT / name).read_text(encoding="utf-8").lower() for name in PAGES)
-        hook_names = ("repositories.mjs", "workers.mjs", "squid.mjs", "desk-console.mjs", "hermes-chat.mjs")
+        hook_names = (
+            "repositories.mjs",
+            "workers.mjs",
+            "squid.mjs",
+            "desk-console.mjs",
+            "hermes-chat.mjs",
+            "model-dashboard.mjs",
+        )
         js = " ".join(
             (ROOT / "assets/js/hooks" / name).read_text(encoding="utf-8").lower()
             for name in hook_names
@@ -227,6 +241,22 @@ class FrontendRouteTests(unittest.TestCase):
             self.assertIn(marker, paper_ticket)
         self.assertIn("applyrecommendation", paper_ticket)
         self.assertIn("recommendation applied", paper_ticket)
+
+    def test_model_console_page_and_hook_are_wired(self):
+        page = self.parse("model-dashboard.html")
+        text = " ".join(page.text).lower()
+        hook = (ROOT / "assets/js/hooks/model-dashboard.mjs").read_text(
+            encoding="utf-8"
+        ).lower()
+        api = (ROOT / "assets/js/api/model.mjs").read_text(encoding="utf-8").lower()
+        self.assertIn("model console", text)
+        self.assertIn("solar-mini-4-5", text)
+        self.assertIn("ultra reasoning", text)
+        self.assertIn("python scripts/model_chat.py", text)
+        self.assertIn("mountchat", hook)
+        self.assertIn("model_routes", api)
+        self.assertIn("6002", api)
+        self.assertIn("6003", api)
 
     def test_trading_console_resolves_hash_prefixed_ids(self):
         source = (ROOT / "assets/js/hooks/trading-console.mjs").read_text(encoding="utf-8").lower()

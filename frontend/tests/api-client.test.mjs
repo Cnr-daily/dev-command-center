@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { buildApiPacket, dispatchApi } from '../assets/js/api/dispatch.mjs';
 import { TERMINAL_ROUTES, analyze, alpacaAssets, candles, chatStart, placeOrder } from '../assets/js/api/terminal.mjs';
+import { MODEL_ROUTES, start as modelStart, poll as modelPoll, status as modelStatus } from '../assets/js/api/model.mjs';
 
 
 test('packet carries the indexed route and explicit source/destination', () => {
@@ -77,6 +78,31 @@ test('terminal packets use the indexed routes', async () => {
   assert.deepEqual(captured[3].payload, { symbol: 'AAPL', qty: 1, side: 'buy', type: 'market' });
   assert.equal(captured[4].index, 5009);
   assert.deepEqual(captured[4].payload, { symbol: 'AAPL', timeframe: '1Day', limit: 10 });
+});
+
+test('model route map uses indexed routes', () => {
+  assert.deepEqual(MODEL_ROUTES, { status: 6001, start: 6002, poll: 6003 });
+});
+
+test('model packets use the indexed routes', async () => {
+  const captured = [];
+  const fakeFetch = async (_url, options) => {
+    captured.push(JSON.parse(options.body));
+    return { ok: true, json: async () => ({ status: 'ok', data: { state: 'ready' } }) };
+  };
+  await modelStatus(fakeFetch);
+  await modelStart('hello', 'session', 'context', fakeFetch);
+  await modelPoll('job-1', fakeFetch);
+  assert.equal(captured[0].index, 6001);
+  assert.equal(captured[0].destination, 'model_dashboard');
+  assert.equal(captured[1].index, 6002);
+  assert.deepEqual(captured[1].payload, {
+    message: 'hello',
+    session_id: 'session',
+    context: 'context',
+  });
+  assert.equal(captured[2].index, 6003);
+  assert.deepEqual(captured[2].payload, { job_id: 'job-1' });
 });
 
 test('dispatch rejects backend routing errors', async () => {

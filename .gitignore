@@ -18,6 +18,7 @@ coverage/
 backend/trading/*.conf
 trading-brain/history/*.jsonl
 backend/trading/chat/
+backend/model/chat/
 data/notice_ledger.jsonl
 *.sqlite3
 *.log

@@ -17,6 +17,13 @@
 - Dispatch API packets by integer index through a dictionary lookup. Validate the registered source, destination, and payload before calling a handler.
 - Treat source/destination as routing assertions, not authentication. Reject unknown indexes and mismatches; never accept arbitrary URLs, shell commands, or network destinations.
 - Keep the index map synchronized across sessions: update the route registry, frontend hooks, tests, and `README.md` in the same change; audit all route IDs before closing each session.
+
+## Model console
+
+- The standalone model console uses routes 6001-6003, a dedicated `model_runtime` worker, and its own transcript directory under `backend/model/chat/`.
+- Keep the console model-text only: no tool execution, shell access, file reads, or order placement. Return the final reply, not prompts, transcripts, or secrets.
+- The Python trigger `scripts/model_chat.py` must share the same queue and report model errors/timeouts without exposing credentials.
+- Update the model API index, frontend hook, tests, and `README.md` together with any route or hook change.
 - Bind to `127.0.0.1` by default; run with debug and reloader disabled. Keep responses bounded and redact sensitive values.
 
 ## Test-file lifecycle
