@@ -17,9 +17,6 @@
       { "name": "CHAT", "class_name": "ChatSession" }
     ]
   },
-  "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["ChatSession"] }
-  ],
   "ratelimits": [
     {
       "name": "API_LIMIT",
