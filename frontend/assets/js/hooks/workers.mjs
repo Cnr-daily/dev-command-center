@@ -8,6 +8,8 @@ const fields = {
   emptyTitle: document.getElementById('cloudflare-empty-title'),
   emptyCopy: document.getElementById('cloudflare-empty-copy'),
   list: document.getElementById('worker-list'),
+  sidebarTitle: document.querySelector('.sidebar-status-title'),
+  sidebarCopy: document.querySelector('.sidebar-status-copy'),
 };
 
 function setText(node, value, fallback = '—') {
@@ -30,6 +32,10 @@ function render(data) {
       ? 'Continue the Cloudflare sign-in flow. The access token stays private.'
       : 'Configure an OAuth client or account ID before this view can load Workers.'));
   fields.list.replaceChildren();
+  if (connected) {
+    if (fields.sidebarTitle) fields.sidebarTitle.textContent = 'CLOUDFLARE';
+    if (fields.sidebarCopy) fields.sidebarCopy.textContent = 'Read-only preview';
+  }
   if (!connected) return;
   for (const name of data.workers || []) {
     const item = document.createElement('li');
