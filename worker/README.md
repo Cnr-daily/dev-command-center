@@ -32,3 +32,11 @@ npx wrangler deploy --dry-run --config worker/wrangler.jsonc
 ```
 
 The dry-run requires Cloudflare authentication; the unit tests do not.
+
+## Deploy
+
+This worker is deployed from this repository by GitHub Actions using Wrangler.
+Push to `main` or run the **Deploy Cloudflare Worker** workflow manually. The
+workflow uses `worker/wrangler.jsonc`, bundles `../frontend` as Workers Assets,
+and stores the Cloudflare API token as a repository secret. Do not upload the
+Worker script manually; that bypasses the deployment files and asset bindings.
