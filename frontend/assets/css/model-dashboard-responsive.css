@@ -1,0 +1,33 @@
+/* Model console: responsive layouts and reduced-motion fallback. */
+
+@media (max-width: 980px) {
+  .model-status-grid,
+  .console-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .console-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .console-side {
+    grid-template-columns: 1fr;
+  }
+
+  .model-facts {
+    gap: 14px;
+  }
+
+  .page-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+    opacity: 0.65;
+  }
+}

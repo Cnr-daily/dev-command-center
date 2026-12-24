@@ -7,6 +7,10 @@ Format based on Keep a Changelog, and this project uses Semantic Versioning.
 
 ### Added
 
+- Standalone model console at `model-dashboard.html` for Solar Mini 4.5 with ultra reasoning, runtime/queue status, recent jobs, and a chat thread.
+- `model_runtime` package with a single-job background worker, isolated JSONL transcripts, and routes 6001-6003.
+- `scripts/model_chat.py`, a Python trigger that enqueues a job, polls it, and prints the final reply or full job JSON.
+- Backend and frontend tests for the model routes, CLI trigger, page wiring, and API packets.
 - Continuous update rules in `agents.md`, including per-session checks, cadence, automation expectations, and the confirmation rule for git mutations.
 - GitHub Actions CI for the backend suite, frontend suite, and repository policy checks.
 - First-party 300-line limit enforcement through `scripts/check_first_party_lines.py`; vendored `trading-brain/skills/` remains exempt.

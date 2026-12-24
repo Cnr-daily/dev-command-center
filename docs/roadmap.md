@@ -25,6 +25,7 @@
 - Public GitHub repository metadata lookup is available on the Repositories page; code execution and pulls remain disabled.
 - Squid inspection, preview, confirmation-gated service actions, and filter writes are implemented. Filter writes require the installed root-owned helper; log access depends on local file permissions.
 - A three-zone quant research console is available: pasted-data analysis, cointegrated pair discovery, deterministic stress tests, a disabled paper ticket, and a background Hermes R&D chat using solar-mini-4-5/ultra reasoning with repo-local `trading-brain/` skills. Live data, broker connections, and order execution remain disabled.
+- A standalone model console at `model-dashboard.html` exposes solar-mini-4-5/ultra through routes 6001-6003, with a background worker, isolated transcripts, a Python trigger, and model-text-only boundaries.
 
 ## Phase 4 — integration and hardening (deferred)
 

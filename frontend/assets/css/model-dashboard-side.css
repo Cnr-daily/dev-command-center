@@ -1,0 +1,98 @@
+/* Model console: job detail, recent jobs, boundary note, and footer. */
+
+.console-side {
+  display: grid;
+  gap: 16px;
+}
+
+.side-card {
+  padding: 15px 16px;
+}
+
+.side-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-muted);
+  font: 600 8px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.job-detail {
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 11px/1.5 var(--font-mono);
+}
+
+.side-facts {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.side-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.side-facts dt {
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.side-facts dd {
+  margin: 0;
+  color: var(--ink);
+  font: 10px/1.4 var(--font-mono);
+}
+
+.recent-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.recent-job {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  font: 10px/1.4 var(--font-mono);
+}
+
+.recent-job strong {
+  color: #28795c;
+  font-weight: 600;
+}
+
+.side-empty {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.boundary-card p {
+  margin: 9px 0 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font: 9px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}

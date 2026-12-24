@@ -3,6 +3,7 @@ from functools import partial
 from ..api_engine.registry import RouteRegistry, RouteSpec
 from .cloudflare_workers.handler import status as cloudflare_status
 from .github.handler import status as github_status
+from ..model_runtime.api_index import MODEL_ROUTE_SPECS
 from .overview.handler import status as overview_status
 from .repositories.handler import status as repositories_status
 from .squid_proxy.handler import filter_apply, filter_preview, service_action, status as squid_status
@@ -19,6 +20,7 @@ ROUTE_TABLE = (
     (4003, "squid_proxy", filter_apply, ()),
     (4004, "squid_proxy", service_action, ()),
     *TERMINAL_ROUTE_SPECS,
+    *MODEL_ROUTE_SPECS,
 )
 
 
