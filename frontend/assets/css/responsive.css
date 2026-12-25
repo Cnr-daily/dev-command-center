@@ -11,6 +11,12 @@
   .module-notice__tag { display: none; }
   .panel-top { align-items: flex-start; flex-direction: column; gap: 6px; padding: 12px 14px; }
   .panel-top__tag { text-align: left; }
+  .source-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 16px;
+  }
+  .source-scope { justify-self: start; text-align: left; }
   .data-row { padding: 10px 12px; }
   .form-actions .button { flex: 1 1 auto; }
 }
