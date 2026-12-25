@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#f2f0e9">
     <meta name="description" content="A direct model console for local reasoning and a Cloudflare edge AI panel.">
     <title>Model console</title>
-    <link rel="stylesheet" href="assets/css/tokens.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/base.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/shell.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/modules.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/model-dashboard.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/motion.css?v=20261225e">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=20261225e">
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/base.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/shell.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/modules.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/model-dashboard.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/motion.css?v=20261225f">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261225f">
     <script>
       (function () {
         try {
@@ -117,15 +117,16 @@
                 <p class="muted-footnote" id="edge-copy">The edge Worker powers the trade terminal AI and streams replies through a Durable Object session.</p>
               </div>
             </article>
-            <article class="module-panel">
+            <article class="module-panel" id="edge-chat-panel">
               <header class="panel-top"><div><p class="eyebrow">Try the edge</p><h2>Ask the cloud model</h2></div><span class="panel-top__tag">Streaming</span></header>
               <div class="panel-body">
                 <form id="edge-form" class="form-stack">
-                  <div class="form-row"><label class="label" for="edge-input">Message</label><input id="edge-input" class="input" type="text" placeholder="Ask about cointegration or a paper trade" autocomplete="off" required></div>
+                  <div class="form-row"><label class="label" for="edge-input">Message</label><textarea id="edge-input" class="input" rows="3" placeholder="Ask about cointegration or a paper trade" autocomplete="off" required></textarea></div>
                   <div class="form-actions"><button class="button button--primary" type="submit" id="edge-send">Ask edge model</button></div>
                   <p class="inline-note" id="edge-status" role="status">Idle</p>
                 </form>
                 <div class="edge-log" id="edge-log" aria-live="polite"><p class="empty__copy">Replies from the edge Worker appear here.</p></div>
+                <p class="inline-note" id="edge-skills" role="status">Skills loading…</p>
               </div>
             </article>
           </section>
@@ -137,7 +138,7 @@
                 <p class="chat-empty">Ask a question, or trigger the same runtime from Python.</p>
               </div>
               <form class="chat-form" id="chat-form">
-                <input id="chat-input" autocomplete="off" placeholder="Ask the local model…" required>
+                <textarea id="chat-input" rows="2" autocomplete="off" placeholder="Ask the local model…" required></textarea>
                 <button type="submit" id="chat-send">Send</button>
               </form>
               <p class="chat-state" id="chat-state">Idle · Cloud Workers AI · llama-3.3-70b</p>
@@ -202,8 +203,8 @@
       })();
     </script>
     <script type="module">
-      import { mountEdgeChat } from './assets/js/hooks/edge-chat.mjs';
-      import { refreshEdgeStatus, sendEdgeMessage } from './assets/js/hooks/edge-status.mjs';
+      import { mountEdgeChat } from './assets/js/hooks/edge-chat.mjs?v=20261225f';
+      import { refreshEdgeStatus, sendEdgeMessage } from './assets/js/hooks/edge-status.mjs?v=20261225f';
 
       mountEdgeChat({
         log: document.querySelector('#chat-log'),
@@ -218,10 +219,19 @@
       refreshEdgeStatus();
 
       const edgeForm = document.querySelector('#edge-form');
+      const edgeInput = document.querySelector('#edge-input');
       if (edgeForm) {
         edgeForm.addEventListener('submit', (event) => {
           event.preventDefault();
           sendEdgeMessage();
+        });
+      }
+      if (edgeInput && edgeForm) {
+        edgeInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            edgeForm.requestSubmit();
+          }
         });
       }
     </script>

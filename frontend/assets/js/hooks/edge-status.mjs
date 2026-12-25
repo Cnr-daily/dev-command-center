@@ -28,6 +28,7 @@ export async function refreshEdgeStatus() {
   const doNode = document.querySelector('#edge-do');
   const limit = document.querySelector('#edge-limit');
   const copy = document.querySelector('#edge-copy');
+  const skillsNode = document.querySelector('#edge-skills');
   if (!state) return;
   try {
     const response = await fetch('/api/status', { headers: { Accept: 'application/json' } });
@@ -39,7 +40,11 @@ export async function refreshEdgeStatus() {
     if (provider) provider.textContent = data.provider || '—';
     if (doNode) doNode.textContent = data.durable_objects ? 'Connected' : 'Not configured';
     if (limit) limit.textContent = data.limits?.max_output_tokens ? `${data.limits.max_output_tokens} max tokens` : '—';
-    if (copy) copy.textContent = 'The edge Worker streams replies through a Durable Object session and is rate limited per client.';
+    if (skillsNode) {
+      skillsNode.textContent = Array.isArray(data.skills) ? `${data.skills.length} skills loaded` : '—';
+      skillsNode.title = Array.isArray(data.skills) ? data.skills.map((skill) => skill.name).join(', ') : '';
+    }
+    if (copy) copy.textContent = 'The edge Worker answers with Workers AI and is rate limited per client.';
   } catch (error) {
     state.textContent = 'Offline';
     state.className = 'panel-top__tag pill pill--warn';

@@ -78,6 +78,13 @@ export function mountEdgeChat({ log, form, input, send, status: statusNode, sess
     }
   });
 
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
   if (initialEmpty) {
     const empty = document.createElement('p');
     empty.className = 'chat-empty';

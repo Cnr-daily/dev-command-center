@@ -1,7 +1,8 @@
 /* Model console: chat thread, composer, and loading state. */
 
 .chat-log {
-  max-height: 420px;
+  max-height: 520px;
+  min-height: 280px;
   overflow-y: auto;
   padding: 16px;
   scrollbar-width: thin;

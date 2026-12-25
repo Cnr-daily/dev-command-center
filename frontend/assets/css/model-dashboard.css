@@ -1,5 +1,6 @@
 /* Model console: runtime status, edge panel, and a quiet conversation column. */
-.model-page .main-content { max-width: 1180px; }
+.model-page .main-content { max-width: 1600px; margin-inline: auto; }
+#edge-chat-panel { grid-column: 1 / -1; }
 .console-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.65fr);
@@ -9,7 +10,7 @@
 .console-panel {
   display: flex;
   flex-direction: column;
-  min-height: 420px;
+  min-height: 520px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -40,8 +41,8 @@
   flex: 1;
   padding: 18px 16px;
   overflow-y: auto;
-  max-height: 420px;
-  min-height: 220px;
+  max-height: 520px;
+  min-height: 280px;
   background: var(--paper);
 }
 .chat-message {
@@ -74,11 +75,20 @@
 .chat-empty { color: var(--ink-faint); font-size: 12px; }
 .chat-form {
   display: flex;
+  align-items: flex-end;
   gap: 8px;
   padding: 12px;
   border-top: 1px solid var(--line);
 }
-.chat-form .input { flex: 1; }
+.chat-form .input { flex: 1; min-width: 0; }
+.chat-form textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 240px;
+  resize: vertical;
+  padding: 9px 12px;
+  line-height: 1.45;
+}
 .chat-state {
   padding: 0 16px 14px;
   color: var(--ink-faint);
@@ -139,7 +149,7 @@
 .edge-log {
   display: grid;
   gap: 10px;
-  max-height: 240px;
+  max-height: 420px;
   margin-top: 12px;
   padding: 12px;
   overflow-y: auto;
@@ -148,6 +158,7 @@
   background: var(--paper);
 }
 .edge-message {
+  max-width: 1000px;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
@@ -156,11 +167,19 @@
   line-height: 1.5;
   white-space: pre-wrap;
 }
-.edge-message.is-user { background: var(--accent-wash); color: var(--ink); }
+.edge-message.is-user { justify-self: end; background: var(--accent-wash); color: var(--ink); }
 .edge-message.status { color: var(--ink-faint); font-size: 10.5px; }
+
+textarea.input {
+  width: 100%;
+  min-height: 72px;
+  max-height: 260px;
+  resize: vertical;
+  line-height: 1.45;
+}
 
 @media (max-width: 900px) {
   .console-layout { grid-template-columns: 1fr; }
-  .console-panel { min-height: 340px; }
-  .chat-log { max-height: 340px; }
+  .console-panel { min-height: 420px; }
+  .chat-log { max-height: 420px; }
 }

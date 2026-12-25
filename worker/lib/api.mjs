@@ -1,5 +1,6 @@
 import { MODEL_ID, streamAnswer } from './ai.mjs';
 import { recommendationPrompt, parseRecommendation } from './recommend.mjs';
+import { buildChatSkillsPrompt, buildRecommendationSkillsPrompt, skillManifest } from './skills/skills.generated.mjs';
 
 const MAX_MESSAGE = 4000;
 const MAX_CONTEXT = 8000;
@@ -41,10 +42,11 @@ export async function handleChat(request, env, url) {
   if (!allowed.success) return errorJson('rate_limited', 'Too many messages. Try again shortly.', 429);
 
   const messages = [
-    { role: 'system', content: 'You are a concise research assistant for a paper-trading console. Answer in plain prose, 2-5 sentences, no tool calls.' },
-    ...(context ? [{ role: 'user', content: `Context:\n${context}` }] : []),
-    { role: 'user', content: message },
-  ];
+      { role: 'system', content: 'You are a paper-trading research assistant. Answer only from the supplied context and market reasoning. Do not advise real money.' },
+      { role: 'system', content: buildChatSkillsPrompt() },
+      ...(context ? [{ role: 'user', content: `Context:\n${context}` }] : []),
+      { role: 'user', content: message },
+    ];
   const reply = await streamAnswer(env, messages, { maxTokens: 900 });
   if (!reply) return errorJson('model_response_invalid', 'The model returned no reply.', 422);
   return json({ status: 'ok', session: sessionId, reply, model: MODEL_ID });
@@ -72,11 +74,31 @@ export async function handleRecommendation(request, env) {
 
   const messages = [
     { role: 'system', content: 'You are a paper-trading research assistant. Answer only from the supplied context and market reasoning. Do not advise real money.' },
+    { role: 'system', content: buildRecommendationSkillsPrompt() },
     { role: 'user', content: recommendationPrompt(symbol, context) },
   ];
   const raw = await streamAnswer(env, messages, { maxTokens: 600 });
   const recommendation = parseRecommendation(raw);
-  if (!recommendation) return errorJson('model_response_invalid', 'The model returned an unusable recommendation.', 422);
+  if (!recommendation) {
+    const fallback = {
+      action: 'hold',
+      side: 'hold',
+      quantity: 1,
+      order_type: 'market',
+      limit_price: null,
+      time_in_force: 'day',
+      confidence: 0,
+      rationale: String(raw || '').slice(0, 1200) || 'The model did not return a structured recommendation; holding is the conservative paper-trading default.',
+      risks: ['Model output was not structured; no order is implied.'],
+    };
+    return json({
+      status: 'ok',
+      symbol,
+      model: MODEL_ID,
+      recommendation: fallback,
+      generatedAt: new Date().toISOString(),
+    });
+  }
   return json({
     status: 'ok',
     symbol,
@@ -94,6 +116,7 @@ export async function handleStatus(env) {
     provider: 'Workers AI',
     runtime: 'Cloudflare Workers',
     durable_objects: Boolean(env.CHAT),
+    skills: skillManifest(),
     limits: { max_message_chars: MAX_MESSAGE, max_output_tokens: MAX_OUTPUT },
   };
 }
