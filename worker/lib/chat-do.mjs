@@ -53,3 +53,5 @@ export class ChatSessionV2 {
     }
   }
 }
+
+export class ChatSession extends ChatSessionV2 {}

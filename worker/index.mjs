@@ -1,5 +1,5 @@
 import { handleChat, handleSession, handleRecommendation, handleStatus, json, errorJson, readJson } from './lib/api.mjs';
-import { ChatSessionV2 } from './lib/chat-do.mjs';
+import { ChatSession, ChatSessionV2 } from './lib/chat-do.mjs';
 
 const GITHUB_REPO = 'Cnr-daily/dev-command-center';
 const GITHUB_BRANCH = 'main';
@@ -143,4 +143,4 @@ function corsHeaders() {
   };
 }
 
-export { ChatSessionV2 };
+export { ChatSession, ChatSessionV2 };
