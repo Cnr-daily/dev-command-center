@@ -137,7 +137,7 @@ html, body { height: 100%; }
 
 .drawer-backdrop { display: none; }
 
-.main-content { width: 100%; max-width: 1320px; padding: 34px 32px 48px; }
+.main-content { width: 100%; max-width: 1600px; margin-inline: auto; padding: 34px 32px 48px; }
 .page-intro {
   display: flex;
   align-items: flex-end;

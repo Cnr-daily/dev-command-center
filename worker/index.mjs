@@ -3,7 +3,7 @@ import { ChatSession } from './lib/chat-do.mjs';
 
 const GITHUB_REPO = 'Cnr-daily/dev-command-center';
 const GITHUB_BRANCH = 'main';
-const ASSET_CACHE_VERSION = '20261225d';
+const ASSET_CACHE_VERSION = '20261225e';
 const assetCache = new Map();
 
 const MIME_TYPES = {
