@@ -63,6 +63,36 @@ export async function handleSession(request, env, url) {
   });
 }
 
+function looseRecommendation(raw) {
+  const text = String(raw || '');
+  const actionMatch = text.match(/"action"\s*:\s*"(buy|sell|hold|avoid)"/i);
+  const rationaleMatch = text.match(/"rationale"\s*:\s*"((?:\\.|[^"\\])*)"/);
+  const risksMatch = text.match(/"risks"\s*:\s*\[([^\]]*)\]/);
+  const action = (actionMatch?.[1] || 'hold').toLowerCase();
+  let rationale = 'The model did not return a complete structured recommendation; holding is the conservative paper-trading default.';
+  if (rationaleMatch) {
+    try {
+      rationale = JSON.parse(`"${rationaleMatch[1]}"`).slice(0, 1200);
+    } catch {
+      rationale = rationaleMatch[1].slice(0, 1200);
+    }
+  }
+  const risks = risksMatch
+    ? [...risksMatch[1].matchAll(/"([^"]*)"/g)].map((match) => match[1].slice(0, 300)).slice(0, 4)
+    : ['Model output was incomplete; no order is implied.'];
+  return {
+    action,
+    side: action === 'buy' ? 'buy' : action === 'sell' ? 'sell' : 'hold',
+    quantity: 1,
+    order_type: 'market',
+    limit_price: null,
+    time_in_force: 'day',
+    confidence: 0,
+    rationale,
+    risks: risks.length ? risks : ['Model output was incomplete; no order is implied.'],
+  };
+}
+
 export async function handleRecommendation(request, env) {
   const body = await readJson(request);
   const symbol = String(body?.symbol ?? '').trim().toUpperCase().slice(0, 24);
@@ -80,17 +110,7 @@ export async function handleRecommendation(request, env) {
   const raw = await streamAnswer(env, messages, { maxTokens: 600 });
   const recommendation = parseRecommendation(raw);
   if (!recommendation) {
-    const fallback = {
-      action: 'hold',
-      side: 'hold',
-      quantity: 1,
-      order_type: 'market',
-      limit_price: null,
-      time_in_force: 'day',
-      confidence: 0,
-      rationale: String(raw || '').slice(0, 1200) || 'The model did not return a structured recommendation; holding is the conservative paper-trading default.',
-      risks: ['Model output was not structured; no order is implied.'],
-    };
+    const fallback = looseRecommendation(raw);
     return json({
       status: 'ok',
       symbol,
