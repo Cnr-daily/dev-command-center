@@ -40,19 +40,25 @@ export async function handleChat(request, env, url) {
   const allowed = await rateLimitForKey(env, `chat:${clientKey(request)}`);
   if (!allowed.success) return errorJson('rate_limited', 'Too many messages. Try again shortly.', 429);
 
-  const stub = env.CHAT.get(sessionId);
-  return stub.fetch(new Request(`https://chat/internal?session=${encodeURIComponent(sessionId)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, context }),
-  }));
+  const messages = [
+    { role: 'system', content: 'You are a concise research assistant for a paper-trading console. Answer in plain prose, 2-5 sentences, no tool calls.' },
+    ...(context ? [{ role: 'user', content: `Context:\n${context}` }] : []),
+    { role: 'user', content: message },
+  ];
+  const reply = await streamAnswer(env, messages, { maxTokens: 900 });
+  if (!reply) return errorJson('model_response_invalid', 'The model returned no reply.', 422);
+  return json({ status: 'ok', session: sessionId, reply, model: MODEL_ID });
 }
 
 export async function handleSession(request, env, url) {
   const sessionId = url.pathname.split('/').pop() || '';
   if (!/^[A-Za-z0-9_-]{8,128}$/.test(sessionId)) return errorJson('invalid_session', 'Invalid session id.', 400);
-  const stub = env.CHAT.get(sessionId);
-  return stub.fetch(new Request(`https://chat/internal/session?session=${encodeURIComponent(sessionId)}`, { method: 'GET' }));
+  return json({
+    status: 'ok',
+    session: sessionId,
+    transcript: { messages: [] },
+    model: 'unset',
+  });
 }
 
 export async function handleRecommendation(request, env) {
