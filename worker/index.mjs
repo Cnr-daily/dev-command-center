@@ -3,7 +3,7 @@ import { ChatSession } from './lib/chat-do.mjs';
 
 const GITHUB_REPO = 'Cnr-daily/dev-command-center';
 const GITHUB_BRANCH = 'main';
-const ASSET_CACHE_VERSION = '20261224b';
+const ASSET_CACHE_VERSION = '20261225d';
 const assetCache = new Map();
 
 const MIME_TYPES = {
@@ -35,12 +35,28 @@ async function fetchFromGitHub(path) {
     const type = MIME_TYPES[extension] || 'application/octet-stream';
     const cached = { body, type };
     assetCache.set(cacheKey, cached);
-    return new Response(cached.body, {
-      headers: { 'Content-Type': cached.type, 'Cache-Control': 'public, max-age=3600' },
-    });
+    const headers = { 'Content-Type': cached.type };
+    if (/text\/html|text\/css|javascript/i.test(cached.type)) {
+      headers['Cache-Control'] = 'no-cache, must-revalidate';
+    } else {
+      headers['Cache-Control'] = 'public, max-age=3600';
+    }
+    return new Response(cached.body, { headers });
   } catch {
     return null;
   }
+}
+
+function cacheSafe(response) {
+  const type = response.headers.get('content-type') || '';
+  if (!/text\/html|text\/css|javascript/i.test(type)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-cache, must-revalidate');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 async function handleDispatch(request) {
@@ -107,7 +123,7 @@ export default {
     }
 
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      return cacheSafe(await env.ASSETS.fetch(request));
     }
 
     const assetPath = path === '/' ? '/index.html' : path;
