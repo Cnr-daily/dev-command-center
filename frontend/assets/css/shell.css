@@ -135,6 +135,8 @@ html, body { height: 100%; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .menu-toggle { display: none; }
 
+.drawer-backdrop { display: none; }
+
 .main-content { width: 100%; max-width: 1320px; padding: 34px 32px 48px; }
 .page-intro {
   display: flex;
@@ -166,7 +168,7 @@ html, body { height: 100%; }
   .sidebar { position: fixed; inset: 0 auto 0 0; width: min(84vw, 300px); transform: translateX(-102%); transition: transform var(--duration-base) var(--ease-out); }
   .sidebar[data-open="true"] { transform: translateX(0); box-shadow: var(--shadow); }
   .menu-toggle { display: inline-grid; }
-  .drawer-backdrop { position: fixed; inset: 0; z-index: 45; background: rgba(10, 12, 11, 0.45); opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease-out); }
+  .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(10, 12, 11, 0.45); opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease-out); }
   .drawer-backdrop.is-visible { opacity: 1; pointer-events: auto; }
   .main-content { padding: 26px 20px 40px; }
   .topbar { padding: 0 18px; }
