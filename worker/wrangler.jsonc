@@ -14,11 +14,11 @@
   },
   "durable_objects": {
     "bindings": [
-      { "name": "CHAT", "class_name": "ChatSession" }
+      { "name": "CHAT", "class_name": "ChatSessionV2" }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["ChatSession"] }
+    { "tag": "v2", "new_sqlite_classes": ["ChatSessionV2"] }
   ],
   "ratelimits": [
     {

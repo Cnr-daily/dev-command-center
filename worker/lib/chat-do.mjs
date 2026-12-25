@@ -1,7 +1,7 @@
 const MAX_MESSAGES = 200;
 const TRANSCRIPT_KEY = 'transcript';
 
-export class ChatSession {
+export class ChatSessionV2 {
   constructor(state, env) {
     this.state = state;
     this.env = env;
